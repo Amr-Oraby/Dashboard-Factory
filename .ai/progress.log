@@ -1,0 +1,25 @@
+# Progress Log — react-dashboard-starter
+
+## Wave 0 — Scaffold & Shared-File Freeze (DONE)
+- Scaffolded Vite 6 + React 19 + TypeScript (`strict: true`, `@/* -> ./src/*`) + Tailwind CSS v4 (`src/index.css` light-mode `oklch` tokens).
+- Installed all runtime & dev dependencies (266 packages).
+- Froze `package.json`, `tsconfig.json`, `vite.config.ts`, `eslint.config.js`, `src/index.css`, `src/lib/utils.ts`, `src/i18n/index.ts`.
+- Copied `.agents/hooks/*`, `.agents/hooks.json`, `.agents/quota-guard.config.example.json`, `.agents/skills/{postman-api-audit,openspec-*}`, and `docs/templates/API_AUDIT.md` from `1-Frontend Factory`.
+- Gate 0 PASSED: `quota-guard.test.mjs` (12/12), `postman-api-audit/scripts/selftest.mjs` (14/14), `typecheck`, `lint`, `build`.
+
+## Wave 1 — Core Infrastructure (DONE)
+- Agent 1A: Built `src/lib/auth.ts`, `src/lib/apiClient.ts`, `src/lib/toast.ts`, `src/components/protected-route.tsx`, `src/lib/providers.tsx`.
+- Agent 1B: Built `src/components/permissions-provider.tsx`, `src/components/layout/{Sidebar,Topbar,DashboardLayout}.tsx`.
+- Agent 1C: Built 16 standard Shadcn/Radix UI primitives under `src/components/ui/`.
+- Gate 1 PASSED: `typecheck` (0 errors), `lint` (0 errors, 4 fast-refresh warnings).
+
+## Wave 2 — CRUD Kit, Reference Auth & Agent Rules (DONE)
+- Agent 2A: Built `src/components/crud/{DataTable,UrlFilter,UrlSearch,TableActionMenu,DeleteConfirmDialog,StatusToggle}.tsx`.
+- Agent 2B: Built `src/components/crud/{MediaUploadField,BilingualFields}.tsx`, `src/features/auth/{types,api,schemas,hooks,components/LoginForm}.tsx`, `src/pages/{LoginPage,HomePage}.tsx`.
+- Agent 2C: Authored `AGENTS.md` (28 lines), `factory_plan.md`, and 6 read-on-demand guides under `docs/agent-rules/`.
+- Gate 2 PASSED: `typecheck` (0 errors), `lint` (0 errors), `build` (succeeded in 901ms).
+
+## Wave 3 — Wiring, i18n, E2E & OpenSpec Base (DONE)
+- Agent 3A: Wired `src/App.tsx` & `src/main.tsx`, populated 1:1 AR/EN translations (`common.json` 56 keys, `auth.json` 21 keys), added `playwright.config.ts` & `e2e/smoke.spec.ts`, authored `openspec/config.yaml` and base specs (`cookie-auth`, `direct-api-client`, `rbac-permissions`).
+- Final Gate PASSED: `typecheck`, `lint`, `build`, `test:e2e` (2/2 desktop + mobile).
+- Status: Ready for commit (`chore: initialize react-dashboard-starter factory base`).

@@ -1,0 +1,19 @@
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface AuthUser {
+  id: number | string;
+  name: string;
+  email: string;
+  role?: string;
+  avatar?: string | null;
+  permissions?: string[];
+}
+
+export interface LoginResponse {
+  token: string;
+  user: AuthUser;
+  message?: string;
+}

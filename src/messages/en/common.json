@@ -1,0 +1,90 @@
+{
+  "app": {
+    "title": "Dashboard"
+  },
+  "nav": {
+    "dashboard": "Dashboard"
+  },
+  "sidebar": {
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar",
+    "close": "Close navigation menu"
+  },
+  "topbar": {
+    "openMenu": "Open navigation menu",
+    "switchLanguage": "Switch language"
+  },
+  "language": {
+    "ar": "العربية",
+    "en": "English"
+  },
+  "auth": {
+    "logout": "Logout"
+  },
+  "permissions": {
+    "loading": "Checking permissions..."
+  },
+  "unauthorized": {
+    "title": "Unauthorized",
+    "description": "You do not have permission to access this page.",
+    "backHome": "Back to Dashboard"
+  },
+  "table": {
+    "empty": "No data found.",
+    "paginationSummary": "Page {{current}} of {{last}} ({{total}} total)",
+    "previous": "Previous",
+    "next": "Next",
+    "actions": "Actions"
+  },
+  "filter": {
+    "all": "All"
+  },
+  "search": {
+    "placeholder": "Search...",
+    "clear": "Clear search"
+  },
+  "status": {
+    "toggle": "Toggle status"
+  },
+  "deleteDialog": {
+    "title": "Are you sure you want to delete this item?",
+    "description": "This action cannot be undone. This will permanently delete the selected record.",
+    "deleting": "Deleting..."
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "saving": "Saving...",
+    "create": "Create",
+    "edit": "Edit",
+    "view": "View",
+    "confirm": "Confirm",
+    "back": "Back",
+    "reset": "Reset",
+    "loading": "Loading..."
+  },
+  "mediaUploadSuccess": "File uploaded successfully",
+  "mediaUploadError": "Failed to upload file",
+  "remove": "Remove",
+  "uploading": "Uploading...",
+  "addMoreFiles": "Add more",
+  "replaceFile": "Replace",
+  "clearAll": "Clear all",
+  "selectMedia": "Click to upload media",
+  "supportedImages": "PNG, JPG, WEBP up to server limit",
+  "dashboard": {
+    "welcomeTitle": "Welcome to Dashboard",
+    "welcomeDescription": "Overview of key performance indicators and operational activity.",
+    "kpi": {
+      "users": "Total Users",
+      "usersChange": "+12.5% from last month",
+      "revenue": "Total Revenue",
+      "revenueChange": "+8.2% from last month",
+      "orders": "Active Orders",
+      "ordersChange": "+4.1% from last month",
+      "activity": "Conversion Rate",
+      "activityChange": "+0.4% from last month"
+    }
+  }
+}

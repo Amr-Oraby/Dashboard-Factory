@@ -1,0 +1,90 @@
+{
+  "app": {
+    "title": "لوحة التحكم"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم"
+  },
+  "sidebar": {
+    "expand": "توسيع القائمة الجانبية",
+    "collapse": "طي القائمة الجانبية",
+    "close": "إغلاق قائمة التنقل"
+  },
+  "topbar": {
+    "openMenu": "فتح قائمة التنقل",
+    "switchLanguage": "تغيير اللغة"
+  },
+  "language": {
+    "ar": "العربية",
+    "en": "English"
+  },
+  "auth": {
+    "logout": "تسجيل الخروج"
+  },
+  "permissions": {
+    "loading": "جارٍ التحقق من الصلاحيات..."
+  },
+  "unauthorized": {
+    "title": "غير مصرح",
+    "description": "ليس لديك صلاحية للوصول إلى هذه الصفحة.",
+    "backHome": "العودة إلى لوحة التحكم"
+  },
+  "table": {
+    "empty": "لا توجد بيانات.",
+    "paginationSummary": "صفحة {{current}} من {{last}} (إجمالي {{total}})",
+    "previous": "السابق",
+    "next": "التالي",
+    "actions": "الإجراءات"
+  },
+  "filter": {
+    "all": "الكل"
+  },
+  "search": {
+    "placeholder": "بحث...",
+    "clear": "مسح البحث"
+  },
+  "status": {
+    "toggle": "تبديل الحالة"
+  },
+  "deleteDialog": {
+    "title": "هل أنت متأكد من حذف هذا العنصر؟",
+    "description": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف السجل المحدد نهائياً.",
+    "deleting": "جارٍ الحذف..."
+  },
+  "actions": {
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "create": "إنشاء",
+    "edit": "تعديل",
+    "view": "عرض",
+    "confirm": "تأكيد",
+    "back": "رجوع",
+    "reset": "إعادة تعيين",
+    "loading": "جارٍ التحميل..."
+  },
+  "mediaUploadSuccess": "تم رفع الملف بنجاح",
+  "mediaUploadError": "فشل رفع الملف",
+  "remove": "إزالة",
+  "uploading": "جارٍ الرفع...",
+  "addMoreFiles": "إضافة المزيد",
+  "replaceFile": "استبدال",
+  "clearAll": "مسح الكل",
+  "selectMedia": "اضغط لرفع الوسائط",
+  "supportedImages": "PNG، JPG، WEBP حسب حد الخادم",
+  "dashboard": {
+    "welcomeTitle": "مرحباً بك في لوحة التحكم",
+    "welcomeDescription": "نظرة عامة على مؤشرات الأداء الرئيسية والنشاط التشغيلي.",
+    "kpi": {
+      "users": "إجمالي المستخدمين",
+      "usersChange": "+12.5% مقارنة بالشهر الماضي",
+      "revenue": "إجمالي الإيرادات",
+      "revenueChange": "+8.2% مقارنة بالشهر الماضي",
+      "orders": "الطلبات النشطة",
+      "ordersChange": "+4.1% مقارنة بالشهر الماضي",
+      "activity": "معدل التحويل",
+      "activityChange": "+0.4% مقارنة بالشهر الماضي"
+    }
+  }
+}
