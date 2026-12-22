@@ -3,8 +3,8 @@ import { apiClient, hasApiBaseUrl } from "@/lib/apiClient";
 import type { LoginPayload, LoginResponse } from "./types";
 
 export const MOCK_CREDENTIALS: LoginPayload = {
-  email: "admin@example.com",
-  password: "password123",
+  email: "admin@info.com",
+  password: "123456789",
 };
 
 export async function loginRequest(payload: LoginPayload): Promise<LoginResponse> {

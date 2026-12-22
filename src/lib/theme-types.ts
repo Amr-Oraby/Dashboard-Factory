@@ -34,10 +34,29 @@ export interface ThemeConfig {
   mode: ThemeMode;
   presetId: BrandPresetId;
   colors: ThemeColors;
+  shellColor?: string;
   radius: RadiusPreset;
   sidebarVariant: SidebarVariant;
   density: DensityPreset;
 }
+
+export interface ShellColorPreset {
+  id: string;
+  labelEn: string;
+  labelAr: string;
+  hex: string;
+}
+
+export const SHELL_COLOR_PRESETS: readonly ShellColorPreset[] = [
+  { id: "obsidian", labelEn: "Obsidian", labelAr: "أوبسيديان", hex: "#14171f" },
+  { id: "midnight", labelEn: "Midnight", labelAr: "منتصف الليل", hex: "#0f172a" },
+  { id: "charcoal", labelEn: "Charcoal", labelAr: "فحمي", hex: "#18181b" },
+  { id: "espresso", labelEn: "Espresso", labelAr: "إسبريسو", hex: "#1c1411" },
+  { id: "forest", labelEn: "Forest", labelAr: "غابة", hex: "#0e1a15" },
+  { id: "plum", labelEn: "Plum", labelAr: "برقوقي", hex: "#1b1026" },
+] as const;
+
+export const DEFAULT_SHELL_COLOR = "#14171f";
 
 export const RADIUS_VALUES: Record<RadiusPreset, string> = {
   sm: "0.5rem",
@@ -120,6 +139,7 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
     primary: "#0071e3",
     brandAccent: "#2997ff",
   },
+  shellColor: DEFAULT_SHELL_COLOR,
   radius: "lg",
   sidebarVariant: "surface",
   density: "comfortable",

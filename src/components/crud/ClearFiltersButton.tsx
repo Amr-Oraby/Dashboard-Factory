@@ -25,12 +25,12 @@ export function ClearFiltersButton({
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="outline"
       size="sm"
       onClick={onClear}
       data-testid="clear-all-filters"
       className={cn(
-        "h-9 shrink-0 gap-1.5 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
+        "h-9 shrink-0 gap-1.5 rounded-xl border-destructive/30 bg-destructive/10 px-3 text-xs font-medium text-destructive transition-colors hover:border-destructive/50 hover:bg-destructive/15 hover:text-destructive",
         className
       )}
     >

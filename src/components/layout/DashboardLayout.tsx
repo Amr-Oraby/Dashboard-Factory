@@ -43,7 +43,7 @@ export function DashboardLayout({
   return (
     <div
       data-density={config.density}
-      className="flex min-h-screen w-full overflow-x-clip bg-background text-foreground"
+      className="wallet-sidebar flex h-screen w-full overflow-hidden"
     >
       <Sidebar
         items={resolvedNavItems}
@@ -55,23 +55,29 @@ export function DashboardLayout({
         brandIcon={brandIcon}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         <Topbar
           onMobileMenuOpen={() => setMobileOpen(true)}
           onCommandPaletteOpen={() => setCommandOpen(true)}
           title={topbarTitle}
           actions={topbarActions}
         />
-        <main
-          className={cn(
-            "mx-auto w-full max-w-[1600px] flex-1 min-w-0",
-            isCompact ? "p-3 sm:p-4 lg:p-5" : "p-4 sm:p-6 lg:p-8"
-          )}
-        >
-          <PageTransition key={location.pathname}>
-            {children ?? <Outlet />}
-          </PageTransition>
-        </main>
+
+        {/* Framed inner workspace inset cleanly inside the fixed dark shell */}
+        <div className="flex min-h-0 flex-1 overflow-hidden px-2 pb-2 lg:ps-0 lg:pe-3 lg:pb-3">
+          <main
+            className={cn(
+              "no-scrollbar min-h-0 min-w-0 flex-1 overflow-y-auto rounded-[24px] bg-background text-foreground shadow-[0_8px_32px_rgba(0,0,0,0.22)]",
+              isCompact ? "p-3 sm:p-4 lg:p-5" : "p-4 sm:p-6 lg:p-8",
+            )}
+          >
+            <div className="mx-auto w-full max-w-[1600px] min-w-0">
+              <PageTransition key={location.pathname}>
+                {children ?? <Outlet />}
+              </PageTransition>
+            </div>
+          </main>
+        </div>
       </div>
 
       <CommandPalette

@@ -10,12 +10,14 @@
     "orders": "Orders",
     "customers": "Customers",
     "appearance": "Appearance",
+    "settings": "Settings",
     "profile": "Profile"
   },
   "sidebar": {
     "expand": "Expand sidebar",
     "collapse": "Collapse sidebar",
-    "close": "Close navigation menu"
+    "close": "Close navigation menu",
+    "darkMode": "Dark Mode"
   },
   "topbar": {
     "openMenu": "Open navigation menu",
@@ -63,6 +65,8 @@
   },
   "filter": {
     "all": "All",
+    "startDate": "Start date",
+    "endDate": "End date",
     "datePresets": "Date presets",
     "presets": {
       "today": "Today",
@@ -191,6 +195,98 @@
       "teamCount": "14 members online",
       "customizeTheme": "Customize theme",
       "manageCustomers": "Manage customers"
+    },
+    "charts": {
+      "liveBadge": "Live",
+      "spark": {
+        "aovTitle": "Avg. Order Value",
+        "aovSubtitle": "E-commerce checkout average",
+        "liveTitle": "Active Sessions",
+        "liveSubtitle": "Realtime visitors right now",
+        "bookingsTitle": "Booking Fill Rate",
+        "bookingsSubtitle": "Available slots reserved",
+        "slaTitle": "Avg. Response Time",
+        "slaSubtitle": "Service support SLA"
+      },
+      "target": {
+        "title": "Monthly Revenue Target",
+        "description": "Peak month highlighted against target threshold.",
+        "series": "Revenue",
+        "maxLabel": "TARGET"
+      },
+      "categories": {
+        "title": "Sales by Category",
+        "description": "Share of total revenue across product lines.",
+        "centerLabel": "Total Sales",
+        "electronics": "Electronics",
+        "fashion": "Fashion",
+        "home": "Home & Living",
+        "services": "Services"
+      },
+      "bookingsPeak": {
+        "title": "Bookings by Day",
+        "description": "Confirmed vs cancelled appointments this week.",
+        "confirmed": "Confirmed",
+        "cancelled": "Cancelled"
+      },
+      "sla": {
+        "title": "Service SLA Health",
+        "description": "On-time completion, response, and CSAT rates.",
+        "centerLabel": "Overall SLA",
+        "onTime": "On-Time Delivery",
+        "firstResponse": "First Response",
+        "resolution": "First-Call Fix",
+        "satisfaction": "Customer CSAT"
+      },
+      "topItems": {
+        "title": "Top Performing Channels",
+        "description": "Highest converting storefronts and service lines.",
+        "mobileApp": "Mobile App Store",
+        "webStore": "Web Checkout",
+        "directBooking": "Direct Bookings",
+        "marketplace": "Partner Marketplace",
+        "subscriptions": "Service Plans"
+      },
+      "heatmap": {
+        "title": "Peak Activity Heatmap",
+        "description": "Realtime booking & order density by day and hour.",
+        "low": "Quiet",
+        "high": "Peak",
+        "unit": "requests"
+      },
+      "tickets": {
+        "title": "Orders & Tickets Volume",
+        "description": "Stacked weekly breakdown by completion status.",
+        "completed": "Completed",
+        "inProgress": "In Progress",
+        "pending": "Pending"
+      },
+      "labels": {
+        "weekPrefix": "W",
+        "days": {
+          "sat": "Sat",
+          "sun": "Sun",
+          "mon": "Mon",
+          "tue": "Tue",
+          "wed": "Wed",
+          "thu": "Thu",
+          "fri": "Fri"
+        },
+        "months": {
+          "jan": "Jan",
+          "feb": "Feb",
+          "mar": "Mar",
+          "apr": "Apr",
+          "may": "May",
+          "jun": "Jun",
+          "jul": "Jul",
+          "aug": "Aug",
+          "sep": "Sep",
+          "oct": "Oct",
+          "nov": "Nov",
+          "dec": "Dec"
+        }
+      }
     }
   }
 }

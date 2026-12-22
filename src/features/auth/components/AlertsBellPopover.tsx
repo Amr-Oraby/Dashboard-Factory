@@ -117,7 +117,7 @@ export function AlertsBellPopover({
           title={t("alerts.triggerLabel", {
             defaultValue: "Notifications",
           })}
-          className="relative inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background/80 text-foreground transition-colors hover:bg-muted"
+          className="relative inline-flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.07] text-white transition-colors hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         >
           <Bell className="size-4" aria-hidden="true" />
           {computedUnreadCount > 0 ? (

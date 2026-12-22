@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 import { ClearFiltersButton } from "@/components/crud/ClearFiltersButton";
 import { DataTable, getRowIndex } from "@/components/crud/DataTable";
-import { DateRangePresetBar } from "@/components/crud/DateRangePresetBar";
 import { DeleteConfirmDialog } from "@/components/crud/DeleteConfirmDialog";
 import { SortableColumnHeader } from "@/components/crud/SortableColumnHeader";
 import { TableActionMenu } from "@/components/crud/TableActionMenu";
@@ -15,11 +14,10 @@ import { UrlSearch } from "@/components/crud/UrlSearch";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { exportToCsv } from "@/lib/exportCsv";
+import { formatCurrency } from "@/lib/formatCurrency";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import {
-  useBulkDeleteOrders,
-  useBulkUpdateOrderStatus,
   useDeleteOrder,
   useOrders,
   useUpdateOrderStatus,
@@ -41,13 +39,6 @@ export const ORDER_STATUS_BADGE_CLASSES: Record<OrderStatus, string> = {
   cancelled:
     "border-destructive/25 bg-destructive/10 text-destructive",
 };
-
-function formatCurrency(amount: number, currency: string): string {
-  return `${amount.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })} ${currency}`;
-}
 
 function formatDate(iso: string, locale: string): string {
   const date = new Date(iso);
@@ -74,8 +65,6 @@ export function OrdersTable(): JSX.Element {
   const isArabic = i18n.language === "ar";
 
   const [orderToDelete, setOrderToDelete] = useState<Order | null>(null);
-  const [bulkDeleteIds, setBulkDeleteIds] = useState<number[] | null>(null);
-  const [bulkClearFn, setBulkClearFn] = useState<(() => void) | null>(null);
 
   const page = Math.max(1, Number(searchParams.get("page") || "1"));
   const perPage = 10;
@@ -110,8 +99,6 @@ export function OrdersTable(): JSX.Element {
   const { data, isLoading } = useOrders(queryParams);
   const updateStatusMutation = useUpdateOrderStatus();
   const deleteOrderMutation = useDeleteOrder();
-  const bulkUpdateMutation = useBulkUpdateOrderStatus();
-  const bulkDeleteMutation = useBulkDeleteOrders();
 
   const orders = data?.data ?? [];
   const meta = data?.meta;
@@ -244,12 +231,6 @@ export function OrdersTable(): JSX.Element {
               <p className="truncate text-sm font-medium text-foreground">
                 {name}
               </p>
-              <p
-                dir="ltr"
-                className="truncate text-xs text-muted-foreground text-start"
-              >
-                {row.original.customer_email}
-              </p>
             </div>
           );
         },
@@ -279,10 +260,14 @@ export function OrdersTable(): JSX.Element {
         ),
         cell: ({ row }) => (
           <span
-            dir="ltr"
+            dir={isArabic ? "rtl" : "ltr"}
             className="inline-block whitespace-nowrap text-sm font-semibold tabular-nums text-foreground"
           >
-            {formatCurrency(row.original.total, row.original.currency)}
+            {formatCurrency(
+              row.original.total,
+              row.original.currency,
+              i18n.language,
+            )}
           </span>
         ),
       },
@@ -365,9 +350,9 @@ export function OrdersTable(): JSX.Element {
 
   const filterToolbar = (
     <div className="space-y-3">
-      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 flex-wrap items-center gap-2">
-          <div className="w-full min-w-0 sm:w-64">
+      <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 lg:flex-nowrap">
+          <div className="w-full min-w-0 sm:w-44 xl:w-52">
             <UrlSearch placeholder={t("filters.searchPlaceholder")} />
           </div>
           <UrlFilter
@@ -381,29 +366,25 @@ export function OrdersTable(): JSX.Element {
             options={paymentOptions}
           />
           <UrlDateRangeFilter fromParam="date_from" toParam="date_to" />
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
           <ClearFiltersButton
             hasActiveFilters={hasActiveFilters}
             onClear={handleClearFilters}
           />
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => handleExport(orders)}
             disabled={orders.length === 0}
-            className="h-9 gap-1.5 rounded-xl text-xs font-medium"
+            className="h-9 gap-1.5 rounded-xl px-2.5 text-xs font-medium"
           >
             <Download className="size-3.5" aria-hidden="true" />
             <span>{t("filters.exportCsv")}</span>
           </Button>
         </div>
-      </div>
-
-      <div className="overflow-x-auto pb-0.5">
-        <DateRangePresetBar fromParam="date_from" toParam="date_to" />
       </div>
     </div>
   );
@@ -418,54 +399,6 @@ export function OrdersTable(): JSX.Element {
         onPageChange={handlePageChange}
         topContent={filterToolbar}
         emptyMessage={t("table.empty")}
-        enableRowSelection
-        getRowId={(r) => String(r.id)}
-        bulkActions={(selectedRows, clearSelection) => (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Button
-              type="button"
-              size="sm"
-              variant="secondary"
-              disabled={bulkUpdateMutation.isPending}
-              onClick={() => {
-                bulkUpdateMutation.mutate(
-                  { ids: selectedRows.map((r) => r.id), status: "completed" },
-                  { onSuccess: () => clearSelection() }
-                );
-              }}
-              className="h-8 gap-1.5 rounded-lg text-xs"
-            >
-              <CheckCircle2 className="size-3.5" aria-hidden="true" />
-              <span>{t("actions.markCompleted")}</span>
-            </Button>
-
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => handleExport(selectedRows)}
-              className="h-8 gap-1.5 rounded-lg text-xs"
-            >
-              <Download className="size-3.5" aria-hidden="true" />
-              <span>{t("actions.exportSelected")}</span>
-            </Button>
-
-            <Button
-              type="button"
-              size="sm"
-              variant="destructive"
-              disabled={bulkDeleteMutation.isPending}
-              onClick={() => {
-                setBulkDeleteIds(selectedRows.map((r) => r.id));
-                setBulkClearFn(() => clearSelection);
-              }}
-              className="h-8 gap-1.5 rounded-lg text-xs"
-            >
-              <Trash2 className="size-3.5" aria-hidden="true" />
-              <span>{t("actions.bulkDelete")}</span>
-            </Button>
-          </div>
-        )}
       />
 
       <DeleteConfirmDialog
@@ -482,31 +415,6 @@ export function OrdersTable(): JSX.Element {
           if (!orderToDelete) return;
           deleteOrderMutation.mutate(orderToDelete.id, {
             onSuccess: () => setOrderToDelete(null),
-          });
-        }}
-      />
-
-      <DeleteConfirmDialog
-        open={Boolean(bulkDeleteIds && bulkDeleteIds.length > 0)}
-        onOpenChange={(open) => {
-          if (!open) {
-            setBulkDeleteIds(null);
-            setBulkClearFn(null);
-          }
-        }}
-        title={t("deleteDialog.bulkTitle")}
-        description={t("deleteDialog.bulkDescription", {
-          count: bulkDeleteIds?.length ?? 0,
-        })}
-        isPending={bulkDeleteMutation.isPending}
-        onConfirm={() => {
-          if (!bulkDeleteIds || bulkDeleteIds.length === 0) return;
-          bulkDeleteMutation.mutate(bulkDeleteIds, {
-            onSuccess: () => {
-              bulkClearFn?.();
-              setBulkDeleteIds(null);
-              setBulkClearFn(null);
-            },
           });
         }}
       />

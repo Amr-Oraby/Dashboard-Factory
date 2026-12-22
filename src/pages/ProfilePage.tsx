@@ -5,13 +5,24 @@ import {
   Eye,
   EyeOff,
   KeyRound,
+  Moon,
   RotateCcw,
   Save,
   ShieldCheck,
+  Sun,
   Trash2,
   User as UserIcon,
   UserCircle,
 } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { useTheme } from "@/lib/theme";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -113,6 +124,7 @@ function loadInitialProfile(): StoredProfile {
 function persistProfile(profile: StoredProfile): void {
   try {
     window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+    window.dispatchEvent(new Event("profile-updated"));
   } catch {
     // Ignore storage quota errors in restricted browsing contexts.
   }
@@ -603,6 +615,105 @@ function ChangePasswordCard() {
   );
 }
 
+function DashboardPreferencesCard() {
+  const { i18n } = useTranslation("auth");
+  const { resolvedMode, toggleMode } = useTheme();
+  const isArabic = (i18n.resolvedLanguage ?? i18n.language ?? "ar").startsWith(
+    "ar",
+  );
+
+  return (
+    <Card className="rounded-2xl border-border/80 bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04)] lg:col-span-12">
+      <CardHeader className="pb-3 text-start">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+          <ShieldCheck className="size-4 text-primary" aria-hidden="true" />
+          <span>
+            {isArabic
+              ? "تفضيلات لوحة التحكم والأمان"
+              : "Dashboard Preferences & Security"}
+          </span>
+        </CardTitle>
+        <CardDescription className="text-xs">
+          {isArabic
+            ? "إعدادات حسابك الشخصي في لوحة التحكم (منفصلة عن إعدادات المتجر)."
+            : "Your personal dashboard preferences (separate from online store settings)."}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="divide-y divide-border/60">
+        <div className="flex items-center justify-between gap-4 py-3.5">
+          <div className="flex items-center gap-3 text-start">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              {resolvedMode === "dark" ? (
+                <Moon className="size-4" aria-hidden="true" />
+              ) : (
+                <Sun className="size-4" aria-hidden="true" />
+              )}
+            </span>
+            <div>
+              <p className="text-sm font-medium text-foreground">
+                {isArabic ? "الوضع الليلي" : "Dark Mode"}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {isArabic
+                  ? "تبديل مظهر لوحة التحكم فقط."
+                  : "Applies to the admin dashboard only."}
+              </p>
+            </div>
+          </div>
+          <Switch
+            checked={resolvedMode === "dark"}
+            onCheckedChange={toggleMode}
+            aria-label={isArabic ? "تبديل الوضع الليلي" : "Toggle dark mode"}
+          />
+        </div>
+
+        <div className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-start">
+            <p className="text-sm font-medium text-foreground">
+              {isArabic ? "لغة لوحة التحكم" : "Dashboard Language"}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {isArabic
+                ? "لغة الواجهة الإدارية واتجاه العرض."
+                : "Admin UI language and RTL/LTR direction."}
+            </p>
+          </div>
+          <Select
+            value={isArabic ? "ar" : "en"}
+            onValueChange={(lang) => void i18n.changeLanguage(lang)}
+          >
+            <SelectTrigger className="h-9 w-full rounded-[10px] sm:w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="rounded-[10px]">
+              <SelectItem value="ar">العربية</SelectItem>
+              <SelectItem value="en">English</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-start">
+            <p className="text-sm font-medium text-foreground">
+              {isArabic
+                ? "المصادقة الثنائية (2FA)"
+                : "Two-factor authentication (2FA)"}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {isArabic
+                ? "يتطلب ربط نقطة نهاية 2FA من الخادم."
+                : "Requires a backend 2FA API endpoint."}
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+            {isArabic ? "يتطلب ربط الخادم" : "Backend required"}
+          </span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function ProfilePage() {
   const { t } = useTranslation("auth");
 
@@ -622,6 +733,7 @@ export function ProfilePage() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <ProfileInfoCard />
           <ChangePasswordCard />
+          <DashboardPreferencesCard />
         </div>
       </StaggerItem>
     </StaggerGroup>

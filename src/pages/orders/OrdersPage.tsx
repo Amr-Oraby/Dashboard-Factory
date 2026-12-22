@@ -14,18 +14,18 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { OrdersTable } from "@/features/orders/components/OrdersTable";
 import { useOrders } from "@/features/orders/hooks";
+import { formatCurrency } from "@/lib/formatCurrency";
 
 export function OrdersPage(): JSX.Element {
-  const { t } = useTranslation("orders");
+  const { t, i18n } = useTranslation("orders");
   const { data } = useOrders({ page: 1, per_page: 10 });
   const summary = data?.summary;
 
-  const formattedRevenue = (summary?.total_revenue ?? 0).toLocaleString(
-    "en-US",
-    {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }
+  const formattedRevenue = formatCurrency(
+    summary?.total_revenue ?? 0,
+    "SAR",
+    i18n.language,
+    { minimumFractionDigits: 0, maximumFractionDigits: 0 },
   );
 
   return (
@@ -51,7 +51,7 @@ export function OrdersPage(): JSX.Element {
         <StaggerItem>
           <KpiStatCard
             label={t("kpi.totalRevenue")}
-            value={`${formattedRevenue} ${t("currency")}`}
+            value={formattedRevenue}
             icon={DollarSign}
             tone="info"
           />

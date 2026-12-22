@@ -98,7 +98,7 @@ export function Topbar({
   }
 
   return (
-    <header className="glass-surface sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-3 text-card-foreground sm:px-6">
+    <header className="wallet-sidebar sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2 border-0 px-3 sm:px-6 lg:ps-3 lg:pe-4">
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
           type="button"
@@ -106,7 +106,7 @@ export function Topbar({
           aria-label={t("topbar.openMenu", {
             defaultValue: "Open navigation menu",
           })}
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background/70 text-foreground transition-colors hover:bg-muted lg:hidden"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.07] text-white transition-colors hover:bg-white/[0.14] lg:hidden"
         >
           <Menu className="size-4" aria-hidden="true" />
         </button>
@@ -119,7 +119,7 @@ export function Topbar({
             aria-label={t("commandPalette.title", {
               defaultValue: "Quick Navigation",
             })}
-            className="hidden h-9 w-56 items-center justify-between rounded-full border border-border/70 bg-muted/45 ps-3.5 pe-2.5 text-xs text-muted-foreground transition-all hover:border-border hover:bg-background/80 hover:text-foreground md:inline-flex lg:w-72"
+            className="hidden h-9 w-56 items-center justify-between rounded-full border border-white/10 bg-white/[0.08] ps-3.5 pe-2.5 text-xs text-white/65 transition-all hover:border-white/20 hover:bg-white/[0.12] hover:text-white md:inline-flex lg:w-80"
           >
             <span className="flex items-center gap-2 truncate">
               <Search className="size-3.5 shrink-0" aria-hidden="true" />
@@ -127,14 +127,14 @@ export function Topbar({
                 {t("commandPalette.trigger", { defaultValue: "Quick jump..." })}
               </span>
             </span>
-            <kbd className="ms-2 shrink-0 rounded-md border border-border/70 bg-background/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+            <kbd className="ms-2 shrink-0 rounded-md border border-white/15 bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/70">
               ⌘K
             </kbd>
           </button>
         ) : null}
 
         {title ? (
-          <h1 className="truncate text-start text-base font-semibold tracking-tight text-foreground">
+          <h1 className="truncate text-start text-base font-semibold tracking-tight text-white">
             {title}
           </h1>
         ) : null}
@@ -150,7 +150,7 @@ export function Topbar({
             aria-label={t("commandPalette.title", {
               defaultValue: "Quick Navigation",
             })}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-background/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.07] text-white/80 transition-colors hover:bg-white/[0.14] hover:text-white md:hidden"
           >
             <Search className="size-4" aria-hidden="true" />
           </button>
@@ -165,7 +165,7 @@ export function Topbar({
           title={t("topbar.switchLanguage", {
             defaultValue: "Switch language",
           })}
-          className="inline-flex h-9 items-center justify-center rounded-full border border-border/70 bg-background/70 px-3 text-xs font-semibold tracking-wide text-foreground transition-colors hover:bg-muted"
+          className="inline-flex h-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.07] px-3 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-white/[0.14]"
         >
           {nextLang === "en" ? "EN" : "AR"}
         </button>
@@ -176,7 +176,7 @@ export function Topbar({
           data-testid="theme-toggle"
           aria-label={t("topbar.toggleTheme", { defaultValue: "Toggle theme" })}
           title={t("topbar.toggleTheme", { defaultValue: "Toggle theme" })}
-          className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-background/70 text-foreground transition-colors hover:bg-muted"
+          className="inline-flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.07] text-white transition-colors hover:bg-white/[0.14]"
         >
           {resolvedMode === "dark" ? (
             <Sun className="size-4 text-warning" aria-hidden="true" />
@@ -198,15 +198,15 @@ export function Topbar({
             aria-expanded={menuOpen}
             aria-haspopup="menu"
             aria-label={t("topbar.userMenu", { defaultValue: "User menu" })}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border/70 bg-background/70 ps-1.5 pe-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.07] ps-1.5 pe-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.14]"
           >
-            <span className="flex size-6 items-center justify-center rounded-full bg-primary/15 text-primary">
+            <span className="flex size-6 items-center justify-center rounded-full bg-white/15 text-white">
               <User className="size-3.5" aria-hidden="true" />
             </span>
             <ChevronDown
               className={cn(
-                "size-3.5 text-muted-foreground transition-transform duration-150",
-                menuOpen && "rotate-180"
+                "size-3.5 text-white/70 transition-transform duration-150",
+                menuOpen && "rotate-180",
               )}
               aria-hidden="true"
             />

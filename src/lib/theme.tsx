@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type JSX,
@@ -11,6 +12,7 @@ import {
 import { derivePaletteTokens, normalizeHex } from "./color-utils";
 import {
   BRAND_PRESETS,
+  DEFAULT_SHELL_COLOR,
   DEFAULT_THEME_CONFIG,
   RADIUS_VALUES,
   THEME_STORAGE_KEY,
@@ -31,6 +33,7 @@ export interface ThemeContextValue {
   toggleMode: () => void;
   applyPreset: (presetId: Exclude<BrandPresetId, "custom">) => void;
   setCustomColors: (colors: Partial<ThemeColors>) => void;
+  setShellColor: (color: string) => void;
   setRadius: (radius: RadiusPreset) => void;
   setSidebarVariant: (variant: SidebarVariant) => void;
   setDensity: (density: DensityPreset) => void;
@@ -116,11 +119,17 @@ function readStoredThemeConfig(): ThemeConfig {
         ? (record.density as DensityPreset)
         : DEFAULT_THEME_CONFIG.density;
 
+    const shellColor =
+      typeof record.shellColor === "string"
+        ? normalizeHex(record.shellColor)
+        : DEFAULT_SHELL_COLOR;
+
     return {
       version: 1,
       mode,
       presetId,
       colors: { primary, brandAccent },
+      shellColor,
       radius,
       sidebarVariant,
       density,
@@ -139,14 +148,32 @@ function applyThemeToDocument(
   }
 
   const root = document.documentElement;
+  root.classList.add("disable-transitions");
   root.classList.toggle("dark", resolvedMode === "dark");
   root.setAttribute("data-density", config.density);
   root.setAttribute("data-sidebar", config.sidebarVariant);
 
-  const tokens = derivePaletteTokens(config)[resolvedMode];
+  const tokens: Record<string, string> = {
+    ...derivePaletteTokens(config)[resolvedMode],
+    "--wallet-bg": config.shellColor
+      ? normalizeHex(config.shellColor)
+      : resolvedMode === "dark"
+        ? "#0c0e13"
+        : DEFAULT_SHELL_COLOR,
+  };
   for (const [token, value] of Object.entries(tokens)) {
-    root.style.setProperty(token, value);
+    if (root.style.getPropertyValue(token) !== value) {
+      root.style.setProperty(token, value);
+    }
   }
+
+  // Force a single style flush before restoring transitions on the next frame
+  void window.getComputedStyle(root).color;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.classList.remove("disable-transitions");
+    });
+  });
 }
 
 export function ThemeProvider({
@@ -184,7 +211,7 @@ export function ThemeProvider({
     };
   }, [config.mode]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyThemeToDocument(config, resolvedMode);
   }, [config, resolvedMode]);
 
@@ -248,6 +275,13 @@ export function ThemeProvider({
     }));
   }, []);
 
+  const setShellColor = useCallback((color: string) => {
+    setConfig((prev) => ({
+      ...prev,
+      shellColor: normalizeHex(color),
+    }));
+  }, []);
+
   const setRadius = useCallback((radius: RadiusPreset) => {
     setConfig((prev) => ({ ...prev, radius }));
   }, []);
@@ -272,6 +306,7 @@ export function ThemeProvider({
       toggleMode,
       applyPreset,
       setCustomColors,
+      setShellColor,
       setRadius,
       setSidebarVariant,
       setDensity,
@@ -284,6 +319,7 @@ export function ThemeProvider({
       toggleMode,
       applyPreset,
       setCustomColors,
+      setShellColor,
       setRadius,
       setSidebarVariant,
       setDensity,

@@ -22,121 +22,64 @@ export function LoginPage(): JSX.Element {
   }
 
   return (
-    <div
-      className="dark relative flex min-h-screen w-full items-center justify-center overflow-hidden p-4 text-foreground sm:p-6 lg:p-10"
-      style={{
-        background:
-          "radial-gradient(ellipse 80% 60% at 20% 10%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 60%), radial-gradient(ellipse 70% 55% at 85% 90%, color-mix(in oklab, var(--brand-accent) 24%, transparent), transparent 62%), linear-gradient(145deg, var(--brand-darker) 0%, var(--brand-dark) 54%, var(--brand-darker) 100%)",
-      }}
-    >
-      {/* Subtle Apple Keynote Ambient Mesh Glows */}
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-muted p-4 sm:p-6 lg:p-10">
+      {/* Diagonal Split Backdrop: Dark Artwork End Half */}
       <div
-        className="pointer-events-none absolute -top-40 start-1/4 size-[520px] rounded-full opacity-25 blur-3xl"
-        style={{ backgroundColor: "var(--primary)" }}
+        className="pointer-events-none absolute inset-y-0 end-0 hidden w-[64%] overflow-hidden lg:block"
+        style={{
+          backgroundColor: "var(--brand-darker)",
+          clipPath: isArabic
+            ? "polygon(0 0, 100% 0, 90% 100%, 0 100%)"
+            : "polygon(10% 0, 100% 0, 100% 100%, 0% 100%)",
+        }}
         aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-44 end-1/4 size-[460px] rounded-full opacity-20 blur-3xl"
-        style={{ backgroundColor: "var(--brand-accent)" }}
-        aria-hidden="true"
-      />
+      >
+        <img
+          src="/login-bg.svg"
+          alt=""
+          className="h-full w-full scale-105 object-cover opacity-80"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(145deg, color-mix(in oklab, var(--brand-darker) 55%, transparent) 0%, color-mix(in oklab, var(--brand-dark) 45%, transparent) 55%, color-mix(in oklab, var(--primary) 22%, transparent) 100%)",
+          }}
+        />
+      </div>
 
+      {/* Centered Framed Split Card */}
       <motion.div
         initial={{ opacity: 0, y: 18, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-white/12 p-2.5 shadow-2xl shadow-black/50 backdrop-blur-2xl sm:p-3 lg:grid-cols-12"
-        style={{
-          backgroundColor:
-            "color-mix(in oklab, var(--brand-dark) 82%, transparent)",
-        }}
+        className="relative z-10 flex min-h-[600px] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] bg-card p-2.5 shadow-2xl shadow-black/20 sm:rounded-[32px] sm:p-3 lg:flex-row"
       >
-        {/* Static Hero Showcase Panel */}
-        <div
-          className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-white/8 p-8 text-white lg:col-span-6 lg:flex"
-          style={{ backgroundColor: "var(--brand-darker)" }}
-        >
-          <img
-            src="/login-bg.svg"
-            alt={tCommon("app.title", { defaultValue: "Dashboard" })}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-
-          {/* Subtle preset-adaptive gradient overlay */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, color-mix(in oklab, var(--brand-darker) 88%, transparent) 0%, color-mix(in oklab, var(--primary) 18%, transparent) 50%, color-mix(in oklab, var(--brand-darker) 30%, transparent) 100%)",
-            }}
-            aria-hidden="true"
-          />
-
-          {/* Top Bar inside Showcase */}
-          <div className="relative z-10 flex items-center justify-between gap-3">
+        {/* Start Panel: Crisp Light/Themed Form Surface (Right in AR, Left in EN) */}
+        <div className="flex flex-1 flex-col justify-between px-5 py-6 sm:px-9 sm:py-7 lg:px-10">
+          {/* Top Bar */}
+          <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-8 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm lg:hidden">
                 <LayoutDashboard className="size-4" aria-hidden="true" />
               </span>
-              <span className="text-sm font-semibold tracking-tight text-white drop-shadow-sm">
+              <span className="text-sm font-extrabold tracking-wide text-foreground uppercase">
                 {tCommon("app.title", { defaultValue: "Dashboard" })}
               </span>
             </div>
 
-            <a
-              href={websiteUrl}
-              {...(isExternalWebsite
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/18"
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleToggleLanguage}
+              className="rounded-full border-border bg-background px-3.5 text-xs font-medium text-foreground shadow-none hover:bg-muted"
             >
-              <span>
-                {t("backToWebsite", { defaultValue: "Back to website" })}
-              </span>
-              <ArrowLeft
-                className="size-3.5 ltr:rotate-180"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
-
-          {/* Bottom Headline */}
-          <div className="relative z-10 space-y-2 text-start">
-            <h2 className="max-w-sm text-3xl font-semibold leading-tight tracking-tight text-white">
-              {t("heroHeadline", {
-                defaultValue: "Manage Operations With Precision",
-              })}
-            </h2>
-          </div>
-        </div>
-
-        {/* Form Panel (Dark Frosted Studio Surface) */}
-        <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10">
-          {/* Top Controls */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 lg:hidden">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-                <LayoutDashboard className="size-4" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-semibold tracking-tight text-foreground">
-                {tCommon("app.title", { defaultValue: "Dashboard" })}
-              </span>
-            </div>
-
-            <div className="ms-auto flex items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleToggleLanguage}
-                className="rounded-full border-white/15 bg-white/6 px-3.5 text-white backdrop-blur-md hover:bg-white/12 hover:text-white"
-              >
-                <Languages className="me-1.5 size-4" aria-hidden="true" />
-                {isArabic
-                  ? t("switchToEnglish", { defaultValue: "English" })
-                  : t("switchToArabic", { defaultValue: "العربية" })}
-              </Button>
-            </div>
+              <Languages className="me-1.5 size-3.5" aria-hidden="true" />
+              {isArabic
+                ? t("switchToEnglish", { defaultValue: "EN" })
+                : t("switchToArabic", { defaultValue: "العربية" })}
+            </Button>
           </div>
 
           {/* Centered Form */}
@@ -148,10 +91,10 @@ export function LoginPage(): JSX.Element {
               delay: 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mx-auto my-auto w-full max-w-xs space-y-5 py-6"
+            className="mx-auto my-auto w-full max-w-[330px] space-y-6 py-8"
           >
-            <div className="space-y-1.5 text-start">
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <div className="space-y-1.5 text-center">
+              <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 {t("loginTitle", { defaultValue: "Sign in" })}
               </h1>
               <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -164,6 +107,73 @@ export function LoginPage(): JSX.Element {
 
             <LoginForm />
           </motion.div>
+        </div>
+
+        {/* End Panel: Inset Rounded Artwork Showcase (Left in AR, Right in EN) */}
+        <div
+          className="relative hidden w-[51%] shrink-0 flex-col justify-between overflow-hidden rounded-[22px] p-7 text-white lg:flex"
+          style={{
+            backgroundColor: "var(--brand-darker)",
+            clipPath: isArabic
+              ? "polygon(0 0, 100% 0, 93% 100%, 0 100%)"
+              : "polygon(7% 0, 100% 0, 100% 100%, 0% 100%)",
+          }}
+        >
+          <img
+            src="/login-bg.svg"
+            alt={tCommon("app.title", { defaultValue: "Dashboard" })}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, color-mix(in oklab, var(--brand-darker) 82%, transparent) 0%, color-mix(in oklab, var(--brand-dark) 25%, transparent) 48%, color-mix(in oklab, var(--brand-darker) 45%, transparent) 100%)",
+            }}
+            aria-hidden="true"
+          />
+
+          {/* Top Bar inside Artwork */}
+          <div className="relative z-10 flex items-center justify-between gap-3 ps-6">
+            <span className="text-sm font-semibold tracking-tight text-white/95 drop-shadow-sm">
+              {tCommon("app.title", { defaultValue: "Dashboard" })}
+            </span>
+
+            <a
+              href={websiteUrl}
+              {...(isExternalWebsite
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+            >
+              <span>
+                {t("backToWebsite", { defaultValue: "Back to website" })}
+              </span>
+              <ArrowLeft
+                className="size-3.5 ltr:rotate-180"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+
+          {/* Bottom Author / Headline Block (Left in AR, Right in EN) */}
+          <div className="relative z-10 flex items-center justify-end gap-3 ps-6">
+            <div className="flex flex-row-reverse items-center gap-3">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-2 ring-white/25 backdrop-blur-md">
+                <LayoutDashboard className="size-5" aria-hidden="true" />
+              </span>
+              <div className="text-end leading-tight">
+                <p className="text-sm font-bold text-white">
+                  {t("heroHeadline", {
+                    defaultValue: "Manage Operations With Precision",
+                  })}
+                </p>
+                <p className="mt-0.5 text-xs text-white/75">
+                  {t("poweredBy", { defaultValue: "Admin Control Panel" })}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </motion.div>
     </div>

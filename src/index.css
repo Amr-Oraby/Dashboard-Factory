@@ -39,9 +39,34 @@
   --input: rgba(0, 0, 0, 0.12);
   --ring: #0071e3;
   --radius: 0.875rem;
-  --shadow-apple-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
-  --shadow-apple-md: 0 4px 16px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
-  --shadow-apple-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+
+  /* Ticket / Boarding-Pass System Tokens */
+  --font-display: "Space Grotesk", "Cairo", "Noto Kufi Arabic", system-ui, sans-serif;
+  --font-sans: "Cairo", "Noto Kufi Arabic", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Barlow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--info);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--brand-accent);
+
+  --wallet-bg: #14171f;
+  --wallet-fg: #f8f9fb;
+  --wallet-muted: rgba(248, 249, 251, 0.62);
+  --wallet-border: rgba(255, 255, 255, 0.1);
+  --wallet-stub: rgba(255, 255, 255, 0.12);
+
+  --shadow-ticket-sm:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+  --shadow-ticket-md:
+    0 10px 30px -18px rgba(15, 23, 42, 0.18), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+  --shadow-ticket-lg:
+    0 18px 46px -20px rgba(15, 23, 42, 0.24), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+
+  --shadow-apple-sm: var(--shadow-ticket-sm);
+  --shadow-apple-md: var(--shadow-ticket-md);
+  --shadow-apple-lg: var(--shadow-ticket-lg);
 }
 
 .dark {
@@ -79,9 +104,26 @@
   --border: rgba(255, 255, 255, 0.09);
   --input: rgba(255, 255, 255, 0.14);
   --ring: #2997ff;
-  --shadow-apple-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-apple-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
-  --shadow-apple-lg: 0 20px 50px -10px rgba(0, 0, 0, 0.65);
+
+  --chart-1: var(--primary);
+  --chart-2: var(--info);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--brand-accent);
+
+  --wallet-bg: #0c0e13;
+  --wallet-fg: #f5f5f7;
+  --wallet-muted: rgba(245, 245, 247, 0.6);
+  --wallet-border: rgba(255, 255, 255, 0.09);
+  --wallet-stub: rgba(255, 255, 255, 0.1);
+
+  --shadow-ticket-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-ticket-md: 0 12px 32px -14px rgba(0, 0, 0, 0.62);
+  --shadow-ticket-lg: 0 22px 54px -16px rgba(0, 0, 0, 0.72);
+
+  --shadow-apple-sm: var(--shadow-ticket-sm);
+  --shadow-apple-md: var(--shadow-ticket-md);
+  --shadow-apple-lg: var(--shadow-ticket-lg);
 }
 
 @theme inline {
@@ -127,14 +169,26 @@
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
-    font-family: "Noto Kufi Arabic", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Barlow", system-ui, sans-serif;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-family:
+      "Noto Kufi Arabic",
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Text",
+      "SF Pro Display",
+      "Barlow",
+      system-ui,
+      sans-serif;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html[lang="en"] body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Barlow", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      "Barlow", "Noto Kufi Arabic", system-ui, sans-serif;
   }
 
   html,
@@ -188,7 +242,8 @@
   background-color: var(--card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-apple-sm);
-  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -204,6 +259,105 @@
 
 .brand-gradient {
   background: var(--brand-gradient);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-id {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-ticket-md);
+}
+
+/* Real CSS-masked Ticket Cutouts (shadow on wrapper so mask never clips it) */
+.ticket {
+  filter:
+    drop-shadow(0 1px 1px rgb(0 0 0 / 0.1))
+    drop-shadow(0 6px 14px rgb(0 0 0 / 0.07));
+}
+
+.dark .ticket {
+  filter:
+    drop-shadow(0 1px 2px rgb(0 0 0 / 0.45))
+    drop-shadow(0 10px 22px rgb(0 0 0 / 0.4));
+}
+
+.ticket-body {
+  --notch: 10px;
+  --stub: 46px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket-body-plain {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.ticket-footer {
+  height: var(--stub);
+}
+
+.ticket-divider {
+  position: absolute;
+  bottom: var(--stub);
+  inset-inline: calc(var(--notch) + 4px);
+  border-top: 1px dashed var(--border);
+  pointer-events: none;
+}
+
+/* Horizontal boarding-pass hero ticket with single top cutout along 2/3 split */
+.ticket-hero-body {
+  --hero-notch: 12px;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+@media (min-width: 1024px) {
+  .ticket-hero-body {
+    --split-x: 66.6667%;
+    -webkit-mask: radial-gradient(circle var(--hero-notch) at var(--split-x) 0, #0000 98%, #000);
+    mask: radial-gradient(circle var(--hero-notch) at var(--split-x) 0, #0000 98%, #000);
+  }
+
+  :dir(rtl) .ticket-hero-body {
+    --split-x: 33.3333%;
+  }
+}
+
+.ticket-perforated {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+.passport-stamp {
+  border-style: dashed;
+  border-width: 1px;
+}
+
+.wallet-sidebar {
+  background-color: var(--wallet-bg);
+  color: var(--wallet-fg);
+  border-color: var(--wallet-border);
 }
 
 .sidebar-scrollbar {
@@ -228,6 +382,15 @@
   background-color: color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .login-dark-input:-webkit-autofill,
 .login-dark-input:-webkit-autofill:hover,
 .login-dark-input:-webkit-autofill:focus,
@@ -248,4 +411,11 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.disable-transitions,
+.disable-transitions *,
+.disable-transitions *::before,
+.disable-transitions *::after {
+  transition: none !important;
 }

@@ -50,7 +50,7 @@ export function UrlFilter({
     <Select value={currentValue} onValueChange={handleValueChange}>
       <SelectTrigger
         className={cn(
-          "h-9 w-full min-w-[160px] rounded-xl text-sm transition-colors sm:w-[200px] text-start",
+          "h-9 w-full min-w-[120px] rounded-xl px-2.5 text-xs transition-colors sm:w-[140px] text-start",
           isActive && "border-primary/40 bg-primary/5 text-foreground"
         )}
       >

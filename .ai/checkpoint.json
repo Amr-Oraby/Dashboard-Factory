@@ -1,1 +1,35 @@
-{}
+{
+  "schemaVersion": 2,
+  "paused": false,
+  "reason": "quota_or_rate_limit",
+  "errorClass": "hard_quota",
+  "timestamp": "2026-12-22T14:06:03.101Z",
+  "resumeAfter": "2026-12-22T15:06:03.101Z",
+  "consecutiveErrors": 0,
+  "firstErrorAt": null,
+  "transientPauseCount": 0,
+  "conversationId": "4749b3b7-24f0-4f77-83f2-125f7877f60f",
+  "modelName": "gemini-helium-medium",
+  "terminationReason": "ERROR",
+  "error": "generating and executing: transport error (ResourceExhausted, HTTP 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 40h13m10s.: RESOURCE_EXHAUSTED (c",
+  "lastUserInput": "there are some missings",
+  "gitBranch": "main",
+  "gitHead": "4ed3f21",
+  "modifiedFiles": [
+    "M src/features/auth/api.ts",
+    " M src/features/auth/components/LoginForm.tsx",
+    " M src/messages/ar/auth.json",
+    " M src/messages/ar/common.json",
+    " M src/messages/en/auth.json",
+    " M src/messages/en/common.json",
+    " M src/pages/HomePage.tsx",
+    " M src/pages/LoginPage.tsx",
+    "?? .ai/checkpoint.lock",
+    "?? src/components/charts/"
+  ],
+  "fallbackModels": [],
+  "missingModelWarned": false,
+  "resumedAt": "2026-12-22T14:08:00.402Z",
+  "resumedModel": "gemini-4-neon-medium",
+  "resumedVia": "model-switch"
+}

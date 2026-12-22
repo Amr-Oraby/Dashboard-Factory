@@ -147,12 +147,6 @@ export function CustomersTable(): JSX.Element {
                 <p className="truncate text-sm font-medium text-foreground">
                   {localizedName}
                 </p>
-                <p
-                  dir="ltr"
-                  className="truncate text-xs text-muted-foreground text-start"
-                >
-                  {customer.email}
-                </p>
               </div>
             </div>
           );

@@ -5,11 +5,13 @@ import { AppearancePage } from "@/pages/AppearancePage";
 import { CustomerShowPage } from "@/pages/customers/CustomerShowPage";
 import { CustomersPage } from "@/pages/customers/CustomersPage";
 import { CustomerUpdatePage } from "@/pages/customers/CustomerUpdatePage";
+import { DesignPreviewPage } from "@/pages/DesignPreviewPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { OrderShowPage } from "@/pages/orders/OrderShowPage";
 import { OrdersPage } from "@/pages/orders/OrdersPage";
 import { ProfilePage } from "@/pages/ProfilePage";
+import { SettingsPage } from "@/pages/SettingsPage";
 
 export function App() {
   return (
@@ -31,7 +33,9 @@ export function App() {
               element={<CustomerUpdatePage />}
             />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="/appearance" element={<AppearancePage />} />
+            <Route path="/design-preview" element={<DesignPreviewPage />} />
           </Route>
         </Route>
 
