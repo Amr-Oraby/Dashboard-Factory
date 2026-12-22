@@ -14,6 +14,7 @@
     "customBadge": "مخصص",
     "applied": "تم تطبيق لوحة {{name}}.",
     "items": {
+      "cupertino": "أزرق كوبرتينو",
       "indigo": "نيلي",
       "burgundy": "عنابي",
       "emerald": "زمردي",

@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState, type JSX } from "react";
-import { Search } from "lucide-react";
+import {
+  LayoutDashboard,
+  Palette,
+  Search,
+  ShoppingBag,
+  UserCircle,
+  Users,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import type { SidebarNavItem } from "@/components/layout/Sidebar";
@@ -19,7 +26,7 @@ export interface CommandPaletteProps {
   items: SidebarNavItem[];
 }
 
-/** Permission-filtered Cmd+K / Ctrl+K quick navigation palette. */
+/** Permission-filtered frosted Cmd+K / Ctrl+K quick navigation palette. */
 export function CommandPalette({
   open,
   onOpenChange,
@@ -41,12 +48,58 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [open, onOpenChange]);
 
+  const quickNavEntries = useMemo<SidebarNavItem[]>(() => {
+    const coreEntries: SidebarNavItem[] = [
+      {
+        id: "quick-dashboard",
+        label: t("nav.dashboard", { defaultValue: "Dashboard" }),
+        to: "/",
+        icon: LayoutDashboard,
+        end: true,
+      },
+      {
+        id: "quick-orders",
+        label: t("nav.orders", { defaultValue: "Orders" }),
+        to: "/orders",
+        icon: ShoppingBag,
+      },
+      {
+        id: "quick-customers",
+        label: t("nav.customers", { defaultValue: "Customers" }),
+        to: "/customers",
+        icon: Users,
+      },
+      {
+        id: "quick-appearance",
+        label: t("nav.appearance", { defaultValue: "Appearance Studio" }),
+        to: "/appearance",
+        icon: Palette,
+      },
+      {
+        id: "quick-profile",
+        label: t("nav.profile", { defaultValue: "Profile" }),
+        to: "/profile",
+        icon: UserCircle,
+      },
+    ];
+
+    const merged = [...items];
+    const seenPaths = new Set(items.map((item) => item.to));
+    for (const entry of coreEntries) {
+      if (!seenPaths.has(entry.to)) {
+        merged.push(entry);
+        seenPaths.add(entry.to);
+      }
+    }
+    return merged;
+  }, [items, t]);
+
   const permittedItems = useMemo(
     () =>
-      items.filter((item) =>
+      quickNavEntries.filter((item) =>
         item.permission ? hasPermission(item.permission) : true
       ),
-    [items, hasPermission]
+    [quickNavEntries, hasPermission]
   );
 
   const filteredItems = useMemo(() => {
@@ -75,7 +128,7 @@ export function CommandPalette({
     >
       <DialogContent
         data-testid="command-palette-dialog"
-        className="max-w-lg gap-3 p-4"
+        className="glass-surface apple-elevated max-w-lg gap-3 rounded-2xl border border-border/70 p-4"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>
@@ -100,7 +153,7 @@ export function CommandPalette({
               defaultValue: "Search pages and modules...",
             })}
             autoFocus
-            className="ps-9"
+            className="rounded-xl border-border/70 bg-background/70 ps-9"
           />
         </div>
 
@@ -117,7 +170,7 @@ export function CommandPalette({
                   key={item.id}
                   type="button"
                   onClick={() => handleSelect(item.to)}
-                  className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-start text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     {Icon ? (
@@ -128,7 +181,7 @@ export function CommandPalette({
                     ) : null}
                     <span className="truncate">{item.label}</span>
                   </span>
-                  <span className="ms-2 shrink-0 font-mono text-xs text-muted-foreground">
+                  <span className="ms-2 shrink-0 rounded-md border border-border/60 bg-muted/60 px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                     {item.to}
                   </span>
                 </button>

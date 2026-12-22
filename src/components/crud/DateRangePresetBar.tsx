@@ -85,7 +85,7 @@ export function DateRangePresetBar({
       role="group"
       aria-label={t("filter.datePresets", { defaultValue: "Date presets" })}
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-xl border border-border/80 bg-muted/50 p-1",
+        "inline-flex h-9 items-center gap-1 overflow-x-auto rounded-xl border border-border/70 bg-muted/50 p-1",
         className
       )}
     >
@@ -101,9 +101,9 @@ export function DateRangePresetBar({
             data-testid={`date-preset-${preset.key}`}
             onClick={() => handleSelect(preset.key)}
             className={cn(
-              "rounded-lg px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "h-7 whitespace-nowrap rounded-lg px-3 text-xs font-medium tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isActive
-                ? "bg-card text-foreground shadow-xs"
+                ? "bg-card text-foreground shadow-xs ring-1 ring-border/60"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >

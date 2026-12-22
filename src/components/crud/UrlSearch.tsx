@@ -62,9 +62,9 @@ export function UrlSearch({
     placeholder ?? t("search.placeholder", { defaultValue: "Search..." });
 
   return (
-    <div className="relative w-full sm:max-w-xs">
+    <div className="group relative flex h-9 w-full items-center rounded-xl border border-border/70 bg-muted/50 transition-colors focus-within:border-primary/40 focus-within:bg-card focus-within:ring-2 focus-within:ring-primary/15 sm:max-w-xs">
       <Search
-        className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary"
         aria-hidden="true"
       />
       <Input
@@ -73,16 +73,16 @@ export function UrlSearch({
         onChange={(event) => setInputValue(event.target.value)}
         placeholder={resolvedPlaceholder}
         aria-label={resolvedPlaceholder}
-        className="ps-9 pe-9 text-start"
+        className="h-full border-0 bg-transparent ps-9 pe-9 text-sm shadow-none focus-visible:ring-0 text-start"
       />
       {inputValue ? (
         <button
           type="button"
           onClick={handleClear}
           aria-label={t("search.clear", { defaultValue: "Clear search" })}
-          className="absolute top-1/2 end-2.5 -translate-y-1/2 rounded-sm p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="absolute top-1/2 end-2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="size-4" aria-hidden="true" />
+          <X className="size-3.5" aria-hidden="true" />
         </button>
       ) : null}
     </div>

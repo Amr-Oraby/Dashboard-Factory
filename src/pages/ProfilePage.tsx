@@ -16,6 +16,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -203,7 +204,7 @@ function ProfileInfoCard() {
   }
 
   return (
-    <Card className="overflow-hidden rounded-2xl border-border/80 shadow-xs lg:col-span-7">
+    <Card className="apple-card overflow-hidden rounded-2xl lg:col-span-7">
       <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border/60 bg-muted/25 px-5 py-3.5">
         <div className="flex min-w-0 items-center gap-3 text-start">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
@@ -436,7 +437,7 @@ function ChangePasswordCard() {
   }
 
   return (
-    <Card className="overflow-hidden rounded-2xl border-border/80 shadow-xs lg:col-span-5">
+    <Card className="apple-card overflow-hidden rounded-2xl lg:col-span-5">
       <CardHeader className="flex flex-row items-center gap-3 border-b border-border/60 bg-muted/25 px-5 py-3.5 text-start">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
           <KeyRound className="size-4" aria-hidden="true" />
@@ -606,19 +607,23 @@ export function ProfilePage() {
   const { t } = useTranslation("auth");
 
   return (
-    <div className="min-w-0 space-y-5 animate-in fade-in slide-in-from-bottom-1 duration-200">
-      <PageHeader
-        title={t("profile.pageTitle", { defaultValue: "Profile" })}
-        description={t("profile.pageSubtitle", {
-          defaultValue: "Manage your personal information and security settings.",
-        })}
-        icon={UserCircle}
-      />
+    <StaggerGroup className="min-w-0 space-y-5">
+      <StaggerItem>
+        <PageHeader
+          title={t("profile.pageTitle", { defaultValue: "Profile" })}
+          description={t("profile.pageSubtitle", {
+            defaultValue: "Manage your personal information and security settings.",
+          })}
+          icon={UserCircle}
+        />
+      </StaggerItem>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <ProfileInfoCard />
-        <ChangePasswordCard />
-      </div>
-    </div>
+      <StaggerItem>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <ProfileInfoCard />
+          <ChangePasswordCard />
+        </div>
+      </StaggerItem>
+    </StaggerGroup>
   );
 }

@@ -1,0 +1,111 @@
+{
+  "title": "الطلبات والمعاملات",
+  "subtitle": "إدارة ومتابعة طلبات العملاء وحالات الدفع والتنفيذ",
+  "breadcrumbs": {
+    "home": "الرئيسية",
+    "orders": "الطلبات",
+    "details": "تفاصيل الطلب"
+  },
+  "kpi": {
+    "totalOrders": "إجمالي الطلبات",
+    "totalRevenue": "إجمالي الإيرادات",
+    "pendingOrders": "قيد الانتظار",
+    "completedOrders": "الطلبات المكتملة"
+  },
+  "status": {
+    "completed": "مكتمل",
+    "processing": "قيد التجهيز",
+    "pending": "قيد الانتظار",
+    "cancelled": "ملغي"
+  },
+  "payment": {
+    "apple_pay": "Apple Pay",
+    "card": "بطاقة بنكية",
+    "bank_transfer": "تحويل بنكي",
+    "cod": "الدفع عند الاستلام"
+  },
+  "filters": {
+    "searchPlaceholder": "ابحث برقم الطلب أو اسم العميل أو البريد...",
+    "status": "الحالة",
+    "allStatuses": "كل الحالات",
+    "paymentMethod": "طريقة الدفع",
+    "allPayments": "كل طرق الدفع",
+    "dateRange": "نطاق التاريخ",
+    "exportCsv": "تصدير CSV"
+  },
+  "table": {
+    "index": "#",
+    "orderNumber": "رقم الطلب",
+    "customer": "العميل",
+    "items": "المنتجات",
+    "paymentMethod": "طريقة الدفع",
+    "total": "الإجمالي",
+    "status": "الحالة",
+    "createdAt": "تاريخ الطلب",
+    "actions": "إجراءات",
+    "empty": "لا توجد طلبات مطابقة للبحث.",
+    "itemsCount": "{{count}} منتجات"
+  },
+  "actions": {
+    "viewDetails": "عرض التفاصيل",
+    "markCompleted": "تحديد كمكتمل",
+    "delete": "حذف",
+    "exportSelected": "تصدير المحدد",
+    "bulkDelete": "حذف المحدد",
+    "backToList": "العودة إلى الطلبات"
+  },
+  "deleteDialog": {
+    "title": "حذف الطلب",
+    "description": "هل أنت متأكد من حذف الطلب {{orderNumber}}؟ لا يمكن التراجع عن هذا الإجراء.",
+    "bulkTitle": "حذف الطلبات المحددة",
+    "bulkDescription": "هل أنت متأكد من حذف {{count}} طلبات محددة؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "show": {
+    "fulfillmentTitle": "حالة تنفيذ الطلب",
+    "fulfillmentSubtitle": "نسبة إنجاز وتجهيز الطلب الحالي",
+    "steps": {
+      "pending": "تم الاستلام",
+      "processing": "قيد التجهيز",
+      "completed": "تم التسليم",
+      "cancelled": "تم الإلغاء"
+    },
+    "infoTitle": "معلومات الطلب والعميل",
+    "orderNumber": "رقم الطلب",
+    "customer": "العميل",
+    "phone": "رقم الجوال",
+    "email": "البريد الإلكتروني",
+    "paymentMethod": "طريقة الدفع",
+    "createdAt": "تاريخ الإنشاء",
+    "updatedAt": "آخر تحديث",
+    "shippingAddress": "عنوان التوصيل",
+    "notes": "ملاحظات الطلب",
+    "noNotes": "لا توجد ملاحظات إضافية",
+    "customerSummary": {
+      "ordersCount": "عدد الطلبات",
+      "totalSpent": "إجمالي الإنفاق",
+      "city": "المدينة"
+    },
+    "itemsTitle": "تفاصيل المنتجات",
+    "itemName": "المنتج",
+    "sku": "الرمز",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "lineTotal": "الإجمالي",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "tax": "ضريبة القيمة المضافة (15%)",
+    "shippingFee": "رسوم الشحن",
+    "grandTotal": "الإجمالي النهائي",
+    "notFoundTitle": "الطلب غير موجود",
+    "notFoundDescription": "لم يتم العثور على الطلب المطلوب أو ربما تم حذفه."
+  },
+  "messages": {
+    "statusUpdated": "تم تحديث حالة الطلب بنجاح",
+    "deleted": "تم حذف الطلب بنجاح",
+    "bulkStatusUpdated": "تم تحديث حالة {{count}} طلبات بنجاح",
+    "bulkDeleted": "تم حذف {{count}} طلبات بنجاح",
+    "exported": "تم تصدير ملف CSV بنجاح",
+    "actionError": "حدث خطأ أثناء تنفيذ العملية"
+  },
+  "currency": "ر.س"
+}

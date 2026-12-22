@@ -2,6 +2,7 @@ import { useState, type JSX } from "react";
 import { Code2, Palette, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { StaggerGroup, StaggerItem } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/button";
 import { CustomColorControls } from "@/features/appearance/components/CustomColorControls";
 import { ExportTokensDialog } from "@/features/appearance/components/ExportTokensDialog";
@@ -23,43 +24,45 @@ export function AppearancePage(): JSX.Element {
   };
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        icon={Palette}
-        title={t("page.title")}
-        description={t("page.description")}
-        actions={
-          <>
-            <Button
-              type="button"
-              variant="outline"
-              data-testid="reset-theme"
-              onClick={handleReset}
-            >
-              <RotateCcw className="size-4" aria-hidden="true" />
-              <span>{t("actions.reset")}</span>
-            </Button>
-            <Button type="button" onClick={() => setExportOpen(true)}>
-              <Code2 className="size-4" aria-hidden="true" />
-              <span>{t("actions.export")}</span>
-            </Button>
-          </>
-        }
-      />
+    <StaggerGroup className="min-w-0 space-y-6">
+      <StaggerItem>
+        <PageHeader
+          icon={Palette}
+          title={t("page.title")}
+          description={t("page.description")}
+          actions={
+            <>
+              <Button
+                type="button"
+                variant="outline"
+                data-testid="reset-theme"
+                onClick={handleReset}
+              >
+                <RotateCcw className="size-4" aria-hidden="true" />
+                <span>{t("actions.reset")}</span>
+              </Button>
+              <Button type="button" onClick={() => setExportOpen(true)}>
+                <Code2 className="size-4" aria-hidden="true" />
+                <span>{t("actions.export")}</span>
+              </Button>
+            </>
+          }
+        />
+      </StaggerItem>
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-        <div className="space-y-6 xl:col-span-7">
+        <StaggerItem className="space-y-6 xl:col-span-7">
           <PalettePresetsGrid />
           <CustomColorControls />
           <SurfaceStyleControls />
-        </div>
+        </StaggerItem>
 
-        <div className="xl:sticky xl:top-20 xl:col-span-5">
+        <StaggerItem className="xl:sticky xl:top-20 xl:col-span-5">
           <LiveThemePreview />
-        </div>
+        </StaggerItem>
       </div>
 
       <ExportTokensDialog open={exportOpen} onOpenChange={setExportOpen} />
-    </div>
+    </StaggerGroup>
   );
 }

@@ -41,7 +41,11 @@ export function StatusToggle({
       onCheckedChange={onCheckedChange}
       disabled={isDisabled}
       aria-label={resolvedAriaLabel}
-      className={label ? undefined : className}
+      className={cn(
+        "transition-opacity",
+        isPending && "animate-pulse opacity-60",
+        label ? undefined : className
+      )}
     />
   );
 
@@ -50,13 +54,19 @@ export function StatusToggle({
   }
 
   return (
-    <div className={cn("inline-flex items-center gap-2", className)}>
+    <div
+      className={cn(
+        "inline-flex items-center gap-2.5 rounded-full px-1 py-0.5 transition-opacity",
+        isPending && "opacity-70",
+        className
+      )}
+    >
       {switchElement}
       <label
         htmlFor={switchId}
         className={cn(
-          "cursor-pointer select-none text-sm font-medium text-foreground text-start",
-          isDisabled && "cursor-not-allowed opacity-50"
+          "cursor-pointer select-none text-sm font-medium text-foreground transition-colors text-start",
+          isDisabled && "cursor-not-allowed opacity-60"
         )}
       >
         {label}

@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 export interface FilterOption {
   label: string;
@@ -32,6 +33,7 @@ export function UrlFilter({
   const [searchParams, setSearchParams] = useSearchParams();
 
   const currentValue = searchParams.get(filterKey) ?? "";
+  const isActive = Boolean(currentValue && currentValue !== ALL_OPTION_VALUE);
 
   const handleValueChange = (value: string): void => {
     const next = new URLSearchParams(searchParams);
@@ -46,10 +48,15 @@ export function UrlFilter({
 
   return (
     <Select value={currentValue} onValueChange={handleValueChange}>
-      <SelectTrigger className="w-full min-w-[160px] sm:w-[200px] text-start">
+      <SelectTrigger
+        className={cn(
+          "h-9 w-full min-w-[160px] rounded-xl text-sm transition-colors sm:w-[200px] text-start",
+          isActive && "border-primary/40 bg-primary/5 text-foreground"
+        )}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className="rounded-xl">
         <SelectItem value={ALL_OPTION_VALUE}>
           {t("filter.all", { defaultValue: "All" })}
         </SelectItem>

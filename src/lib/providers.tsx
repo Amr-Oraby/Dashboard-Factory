@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { PermissionsProvider } from "@/components/permissions-provider";
 import { Toaster } from "@/components/ui/toaster";
@@ -36,14 +37,16 @@ function DirectionSync({ children }: { children: ReactNode }): ReactElement {
 export function AppProviders({ children }: AppProvidersProps): ReactElement {
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <DirectionSync>
-          <PermissionsProvider>
-            {children}
-            <Toaster />
-          </PermissionsProvider>
-        </DirectionSync>
-      </ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ThemeProvider>
+          <DirectionSync>
+            <PermissionsProvider>
+              {children}
+              <Toaster />
+            </PermissionsProvider>
+          </DirectionSync>
+        </ThemeProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

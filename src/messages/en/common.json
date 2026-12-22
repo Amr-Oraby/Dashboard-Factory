@@ -3,7 +3,12 @@
     "title": "Dashboard"
   },
   "nav": {
+    "overview": "Overview",
+    "operations": "Operations",
+    "system": "System",
     "dashboard": "Dashboard",
+    "orders": "Orders",
+    "customers": "Customers",
     "appearance": "Appearance",
     "profile": "Profile"
   },
@@ -130,6 +135,62 @@
         "env": "Set VITE_API_URL and optional VITE_WEBSITE_URL in .env.",
         "modules": "Add domain modules under src/features/ and register routes."
       }
+    }
+  },
+  "home": {
+    "quickLinks": {
+      "orders": "View Orders",
+      "customers": "Customers",
+      "appearance": "Appearance Studio"
+    },
+    "kpi": {
+      "revenue": "Total Revenue",
+      "revenueTrend": "+12.4%",
+      "revenueHint": "Compared to previous period",
+      "orders": "Active Orders",
+      "ordersTrend": "+6.8%",
+      "ordersHint": "Orders in processing & transit",
+      "customers": "Total Customers",
+      "customersTrend": "+9.2%",
+      "customersHint": "New and returning accounts",
+      "conversion": "Conversion Rate",
+      "conversionTrend": "+0.4%",
+      "conversionHint": "Checkout completion average"
+    },
+    "revenue": {
+      "title": "Revenue & Activity",
+      "description": "Track revenue momentum and order activity across timeframes.",
+      "seriesRevenue": "Revenue",
+      "seriesActivity": "Activity",
+      "rangeLabel": "Select chart timeframe"
+    },
+    "ranges": {
+      "7d": "7d",
+      "30d": "30d",
+      "90d": "90d",
+      "1y": "1y"
+    },
+    "recentOrders": {
+      "title": "Recent Orders",
+      "description": "Latest customer purchases and fulfillment status.",
+      "viewAll": "View all"
+    },
+    "statuses": {
+      "completed": "Completed",
+      "processing": "Processing",
+      "pending": "Pending",
+      "shipped": "Shipped"
+    },
+    "goals": {
+      "title": "Performance Goals",
+      "description": "Quarterly targets and workspace shortcuts.",
+      "revenueGoal": "Quarterly revenue target",
+      "fulfillmentGoal": "On-time fulfillment rate",
+      "satisfactionGoal": "Customer satisfaction score",
+      "teamLabel": "Active operators",
+      "teamCount": "14 members online",
+      "customizeTheme": "Customize theme",
+      "manageCustomers": "Manage customers"
     }
   }
 }

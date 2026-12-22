@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { MOCK_CREDENTIALS } from "../api";
 import { useLogin } from "../hooks";
 import { loginSchema, type LoginFormValues } from "../schemas";
 
@@ -17,6 +18,7 @@ export function LoginForm() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -25,6 +27,17 @@ export function LoginForm() {
       password: "",
     },
   });
+
+  const handleFillMockData = () => {
+    setValue("email", MOCK_CREDENTIALS.email, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+    setValue("password", MOCK_CREDENTIALS.password, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+  };
 
   const onSubmit = (values: LoginFormValues) => {
     login(values);
@@ -114,20 +127,33 @@ export function LoginForm() {
         ) : null}
       </div>
 
-      <Button
-        type="submit"
-        className="brand-gradient mt-1 h-10 w-full rounded-xl text-xs font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all hover:brightness-110 active:scale-[0.99]"
-        disabled={isPending}
-      >
-        {isPending ? (
-          <>
-            <Loader2 className="me-2 h-4 w-4 animate-spin" />
-            {t("signingIn", { defaultValue: "Signing in..." })}
-          </>
-        ) : (
-          t("signIn", { defaultValue: "Sign in" })
-        )}
-      </Button>
+      <div className="space-y-2.5 pt-1">
+        <Button
+          type="submit"
+          className="brand-gradient h-10 w-full rounded-xl text-xs font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all hover:brightness-110 active:scale-[0.99]"
+          disabled={isPending}
+        >
+          {isPending ? (
+            <>
+              <Loader2 className="me-2 h-4 w-4 animate-spin" />
+              {t("signingIn", { defaultValue: "Signing in..." })}
+            </>
+          ) : (
+            t("signIn", { defaultValue: "Sign in" })
+          )}
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          disabled={isPending}
+          onClick={handleFillMockData}
+          className="h-10 w-full rounded-xl border-white/15 bg-white/[0.06] text-xs font-medium text-white/85 transition-all hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
+        >
+          <Sparkles className="me-2 h-3.5 w-3.5" aria-hidden="true" />
+          {t("fillMockData", { defaultValue: "Fill Mock Data" })}
+        </Button>
+      </div>
     </form>
   );
 }

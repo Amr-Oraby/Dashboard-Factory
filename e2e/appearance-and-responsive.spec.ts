@@ -4,7 +4,7 @@ const AUTH_COOKIE_NAME = "token";
 const LANGUAGE_STORAGE_KEY = "dashboard_lang";
 const THEME_STORAGE_KEY = "dashboard_factory_theme_v1";
 
-const PROTECTED_ROUTES = ["/", "/profile", "/appearance"] as const;
+const PROTECTED_ROUTES = ["/", "/orders", "/customers", "/profile", "/appearance"] as const;
 
 async function mockOfflineApi(page: Page): Promise<void> {
   await page.route("**/api/**", async (route) => {
@@ -125,14 +125,14 @@ test.describe("Appearance Studio End-to-End", () => {
     await page.getByTestId("mode-dark").click();
     await expect(html).toHaveClass(/\bdark\b/);
 
-    // 4. Click radius-xl -> verify --radius is 1rem
+    // 4. Click radius-xl -> verify --radius is 1.125rem
     await page.getByTestId("radius-xl").click();
-    await expect.poll(() => getCssVar("--radius")).toBe("1rem");
+    await expect.poll(() => getCssVar("--radius")).toBe("1.125rem");
 
     // 5. Reload page -> verify localStorage persisted dark mode and custom theme
     await page.reload();
     await expect(html).toHaveClass(/\bdark\b/);
-    await expect.poll(() => getCssVar("--radius")).toBe("1rem");
+    await expect.poll(() => getCssVar("--radius")).toBe("1.125rem");
 
     const persistedRaw = await page.evaluate(
       (key) => window.localStorage.getItem(key),
@@ -153,11 +153,11 @@ test.describe("Appearance Studio End-to-End", () => {
     // 6. Click reset-theme -> verify html returns to light mode and default preset
     await page.getByTestId("reset-theme").click();
     await expect(html).not.toHaveClass(/\bdark\b/);
-    await expect.poll(() => getCssVar("--primary")).toBe("#4338ca");
+    await expect.poll(() => getCssVar("--primary")).toBe("#0071e3");
     await expect
       .poll(() => getCssVar("--radius"))
-      .toBe("0.75rem");
-    await expect(page.getByTestId("preset-indigo")).toHaveAttribute(
+      .toBe("0.875rem");
+    await expect(page.getByTestId("preset-cupertino")).toHaveAttribute(
       "aria-pressed",
       "true",
     );

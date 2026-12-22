@@ -1,0 +1,138 @@
+{
+  "title": "دليل العملاء",
+  "description": "إدارة حسابات العملاء والفئات وحالة التفعيل عبر المنصة.",
+  "breadcrumbs": {
+    "home": "لوحة التحكم",
+    "customers": "العملاء",
+    "details": "تفاصيل العميل",
+    "edit": "تعديل العميل"
+  },
+  "kpi": {
+    "totalCustomers": "إجمالي العملاء",
+    "totalCustomersHint": "جميع الحسابات المسجلة",
+    "activeCustomers": "العملاء النشطون",
+    "activeCustomersHint": "حسابات مفعلة حالياً",
+    "enterpriseAccounts": "حسابات المؤسسات",
+    "enterpriseAccountsHint": "ضمن باقة المؤسسات",
+    "totalRevenue": "إجمالي الإنفاق",
+    "totalRevenueHint": "القيمة التراكمية للطلبات"
+  },
+  "actions": {
+    "create": "إضافة عميل",
+    "view": "عرض التفاصيل",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "save": "حفظ التغييرات",
+    "saving": "جاري الحفظ...",
+    "cancel": "إلغاء",
+    "backToList": "العودة إلى العملاء",
+    "retry": "إعادة المحاولة"
+  },
+  "filters": {
+    "searchPlaceholder": "ابحث بالاسم أو البريد أو الهاتف...",
+    "tierPlaceholder": "الفئة",
+    "statusPlaceholder": "الحالة",
+    "allStatuses": "الكل",
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "tiers": {
+    "enterprise": "مؤسسات",
+    "pro": "احترافي",
+    "standard": "قياسي"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "toggle": "تغيير حالة العميل"
+  },
+  "table": {
+    "index": "#",
+    "customer": "العميل",
+    "phone": "الهاتف",
+    "tier": "الفئة",
+    "orders": "الطلبات",
+    "totalSpent": "إجمالي الإنفاق",
+    "status": "الحالة",
+    "actions": "الإجراءات",
+    "empty": "لا يوجد عملاء مطابقون لخيارات البحث الحالية.",
+    "error": "تعذر تحميل قائمة العملاء. يرجى المحاولة مرة أخرى."
+  },
+  "form": {
+    "createTitle": "إضافة عميل جديد",
+    "createDescription": "أدخل بيانات العميل باللغتين العربية والإنجليزية مع اختيار الفئة.",
+    "updateTitle": "تعديل بيانات العميل",
+    "updateDescription": "تحديث الاسم وبيانات التواصل والفئة والصورة الشخصية للعميل.",
+    "localizedSectionTitle": "الاسم ثنائي اللغة",
+    "localizedSectionDescription": "يظهر الاسم تلقائياً حسب لغة الواجهة.",
+    "nameAr": "الاسم (بالعربية)",
+    "nameArPlaceholder": "مثال: طارق المنصور",
+    "nameEn": "الاسم (بالإنجليزية)",
+    "nameEnPlaceholder": "Example: Tariq Al-Mansour",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "name@company.com",
+    "phone": "رقم الهاتف",
+    "phonePlaceholder": "+966 50 000 0000",
+    "tier": "فئة العميل",
+    "tierPlaceholder": "اختر الفئة",
+    "isActive": "الحساب نشط",
+    "isActiveHint": "يمكن للعميل النشط إنشاء طلبات جديدة والوصول إلى البوابة.",
+    "avatar": "الصورة الشخصية",
+    "avatarDescription": "ارفع صورة بصيغة PNG أو JPG أو WEBP.",
+    "submitCreate": "إنشاء العميل",
+    "submitting": "جاري التنفيذ..."
+  },
+  "show": {
+    "error": "تعذر العثور على بيانات العميل المطلوب.",
+    "tabs": {
+      "overview": "نظرة عامة",
+      "activity": "النشاط"
+    },
+    "sections": {
+      "profile": "البيانات الأساسية",
+      "metrics": "ملخص الحساب",
+      "recentActivity": "آخر الأنشطة"
+    },
+    "fields": {
+      "id": "معرّف العميل",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "tier": "الفئة",
+      "nameAr": "الاسم بالعربية",
+      "nameEn": "الاسم بالإنجليزية",
+      "createdAt": "تاريخ الإنشاء",
+      "ordersCount": "عدد الطلبات",
+      "totalSpent": "إجمالي الإنفاق"
+    },
+    "activity": {
+      "accountCreated": "تم إنشاء حساب العميل",
+      "lastOrder": "آخر طلب مكتمل",
+      "ordersSummary": "إجمالي الطلبات المسجلة: {{count}}",
+      "statusTitle": "حالة الحساب الحالية",
+      "statusActive": "الحساب مفعل وجاهز للتعاملات.",
+      "statusInactive": "الحساب موقوف مؤقتاً من قبل الإدارة."
+    }
+  },
+  "deleteDialog": {
+    "title": "حذف العميل",
+    "description": "هل أنت متأكد من حذف هذا العميل؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "validation": {
+    "nameMin": "يجب أن لا يقل الاسم عن حرفين.",
+    "nameMax": "يجب أن لا يتجاوز الاسم 120 حرفاً.",
+    "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+    "phoneMin": "يرجى إدخال رقم هاتف صحيح.",
+    "phoneMax": "رقم الهاتف طويل جداً."
+  },
+  "toasts": {
+    "created": "تم إضافة العميل بنجاح.",
+    "createError": "حدث خطأ أثناء إضافة العميل.",
+    "updated": "تم تحديث بيانات العميل بنجاح.",
+    "updateError": "حدث خطأ أثناء تحديث بيانات العميل.",
+    "deleted": "تم حذف العميل بنجاح.",
+    "deleteError": "حدث خطأ أثناء حذف العميل.",
+    "activated": "تم تفعيل حساب العميل.",
+    "deactivated": "تم تعطيل حساب العميل.",
+    "toggleError": "تعذر تحديث حالة العميل."
+  }
+}

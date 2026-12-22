@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Loader2, ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { apiClient } from "@/lib/apiClient";
+import { apiClient, hasApiBaseUrl } from "@/lib/apiClient";
 import { getToken } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
@@ -64,11 +64,12 @@ export function PermissionsProvider({
   endpoint = "/api/permissions",
 }: PermissionsProviderProps): JSX.Element {
   const hasToken = Boolean(getToken());
+  const apiConfigured = hasApiBaseUrl();
 
   const { data, isLoading } = useQuery({
     queryKey: ["permissions", endpoint, hasToken],
     queryFn: () => apiClient<unknown>(endpoint),
-    enabled: hasToken,
+    enabled: hasToken && apiConfigured,
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
@@ -77,21 +78,21 @@ export function PermissionsProvider({
 
   const hasPermission = useCallback(
     (permission?: string): boolean => {
-      if (!permission) {
+      if (!permission || !apiConfigured) {
         return true;
       }
-      return permissions.includes(permission);
+      return permissions.includes(permission) || permissions.includes("*");
     },
-    [permissions]
+    [permissions, apiConfigured]
   );
 
   const value = useMemo<PermissionsContextValue>(
     () => ({
       permissions,
-      isLoading: hasToken ? isLoading : false,
+      isLoading: hasToken && apiConfigured ? isLoading : false,
       hasPermission,
     }),
-    [permissions, hasToken, isLoading, hasPermission]
+    [permissions, hasToken, apiConfigured, isLoading, hasPermission]
   );
 
   return (

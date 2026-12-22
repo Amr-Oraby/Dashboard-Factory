@@ -51,24 +51,54 @@ export function UrlDateRangeFilter({
     setSearchParams(next, { replace: true });
   };
 
-  const applyPreset = (days: number | "month"): void => {
+  const getPresetRange = (days: number | "month"): { from: string; to: string } => {
     const today = new Date();
     const to = formatIsoDate(today);
     if (days === "month") {
       const start = new Date(today.getFullYear(), today.getMonth(), 1);
-      updateRange(formatIsoDate(start), to);
-      return;
+      return { from: formatIsoDate(start), to };
     }
     const start = new Date(today);
     start.setDate(today.getDate() - days);
-    updateRange(formatIsoDate(start), to);
+    return { from: formatIsoDate(start), to };
   };
+
+  const applyPreset = (days: number | "month"): void => {
+    const range = getPresetRange(days);
+    updateRange(range.from, range.to);
+  };
+
+  const isPresetActive = (days: number | "month"): boolean => {
+    const range = getPresetRange(days);
+    return fromVal === range.from && toVal === range.to;
+  };
+
+  const presetItems: ReadonlyArray<{
+    key: number | "month";
+    i18nKey: string;
+    defaultLabel: string;
+  }> = [
+    { key: 0, i18nKey: "filter.presets.today", defaultLabel: "Today" },
+    { key: 7, i18nKey: "filter.presets.last7Days", defaultLabel: "7d" },
+    { key: 30, i18nKey: "filter.presets.last30Days", defaultLabel: "30d" },
+    { key: "month", i18nKey: "filter.presets.thisMonth", defaultLabel: "This Month" },
+  ];
+
+  const hasRange = Boolean(fromVal || toVal);
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
-      <div className="flex items-center gap-1.5">
+      <div
+        className={cn(
+          "flex h-9 items-center gap-1.5 rounded-xl border border-border/70 bg-muted/40 px-2.5 transition-colors",
+          hasRange && "border-primary/40 bg-primary/5"
+        )}
+      >
         <Calendar
-          className="size-4 shrink-0 text-muted-foreground"
+          className={cn(
+            "size-3.5 shrink-0 text-muted-foreground transition-colors",
+            hasRange && "text-primary"
+          )}
           aria-hidden="true"
         />
         <Input
@@ -77,7 +107,7 @@ export function UrlDateRangeFilter({
           value={fromVal}
           aria-label={t("filter.fromDate", { defaultValue: "From date" })}
           onChange={(e) => updateRange(e.target.value, toVal)}
-          className="h-9 w-full sm:w-[148px]"
+          className="h-7 w-full border-0 bg-transparent px-1 text-xs tabular-nums shadow-none focus-visible:ring-0 sm:w-[126px]"
         />
         <span className="text-xs text-muted-foreground" aria-hidden="true">
           –
@@ -88,48 +118,33 @@ export function UrlDateRangeFilter({
           value={toVal}
           aria-label={t("filter.toDate", { defaultValue: "To date" })}
           onChange={(e) => updateRange(fromVal, e.target.value)}
-          className="h-9 w-full sm:w-[148px]"
+          className="h-7 w-full border-0 bg-transparent px-1 text-xs tabular-nums shadow-none focus-visible:ring-0 sm:w-[126px]"
         />
       </div>
 
       {showPresets ? (
-        <div className="flex flex-wrap items-center gap-1">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-8 px-2 text-xs"
-            onClick={() => applyPreset(0)}
-          >
-            {t("filter.presets.today", { defaultValue: "Today" })}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-8 px-2 text-xs"
-            onClick={() => applyPreset(7)}
-          >
-            {t("filter.presets.last7Days", { defaultValue: "7d" })}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-8 px-2 text-xs"
-            onClick={() => applyPreset(30)}
-          >
-            {t("filter.presets.last30Days", { defaultValue: "30d" })}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-8 px-2 text-xs"
-            onClick={() => applyPreset("month")}
-          >
-            {t("filter.presets.thisMonth", { defaultValue: "This Month" })}
-          </Button>
+        <div className="inline-flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-muted/40 p-1">
+          {presetItems.map((preset) => {
+            const active = isPresetActive(preset.key);
+            return (
+              <Button
+                key={String(preset.key)}
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-pressed={active}
+                className={cn(
+                  "h-7 rounded-lg px-2.5 text-xs font-medium tabular-nums transition-all",
+                  active
+                    ? "bg-card text-foreground shadow-xs ring-1 ring-border/60"
+                    : "text-muted-foreground hover:bg-transparent hover:text-foreground"
+                )}
+                onClick={() => applyPreset(preset.key)}
+              >
+                {t(preset.i18nKey, { defaultValue: preset.defaultLabel })}
+              </Button>
+            );
+          })}
         </div>
       ) : null}
     </div>

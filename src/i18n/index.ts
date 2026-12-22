@@ -4,9 +4,13 @@ import { initReactI18next } from "react-i18next";
 import arAppearance from "@/messages/ar/appearance.json";
 import arAuth from "@/messages/ar/auth.json";
 import arCommon from "@/messages/ar/common.json";
+import arCustomers from "@/messages/ar/customers.json";
+import arOrders from "@/messages/ar/orders.json";
 import enAppearance from "@/messages/en/appearance.json";
 import enAuth from "@/messages/en/auth.json";
 import enCommon from "@/messages/en/common.json";
+import enCustomers from "@/messages/en/customers.json";
+import enOrders from "@/messages/en/orders.json";
 
 export const SUPPORTED_LANGUAGES = ["ar", "en"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
@@ -19,11 +23,15 @@ export const resources = {
     common: arCommon,
     auth: arAuth,
     appearance: arAppearance,
+    orders: arOrders,
+    customers: arCustomers,
   },
   en: {
     common: enCommon,
     auth: enAuth,
     appearance: enAppearance,
+    orders: enOrders,
+    customers: enCustomers,
   },
 } as const;
 
@@ -58,7 +66,7 @@ void i18n.use(initReactI18next).init({
   lng: initialLanguage,
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: "common",
-  ns: ["common", "auth", "appearance"],
+  ns: ["common", "auth", "appearance", "orders", "customers"],
   interpolation: {
     escapeValue: false,
   },

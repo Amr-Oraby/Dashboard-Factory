@@ -24,12 +24,17 @@ export function registerQueryClientClearer(clearer: () => void): void {
   queryClientClearer = clearer;
 }
 
+export function hasApiBaseUrl(): boolean {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL;
+  return typeof baseUrl === "string" && baseUrl.trim().length > 0;
+}
+
 function buildUrl(endpoint: string): string {
   if (/^https?:\/\//i.test(endpoint)) {
     return endpoint;
   }
 
-  const baseUrl = import.meta.env.VITE_API_BASE_URL;
+  const baseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
   if (!baseUrl) {
     throw new Error(
       "Missing VITE_API_BASE_URL environment variable. Configure it in .env before calling apiClient.",

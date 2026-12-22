@@ -5,6 +5,7 @@ export type SidebarVariant = "brand" | "surface";
 export type DensityPreset = "comfortable" | "compact";
 
 export type BrandPresetId =
+  | "cupertino"
   | "indigo"
   | "burgundy"
   | "emerald"
@@ -40,12 +41,21 @@ export interface ThemeConfig {
 
 export const RADIUS_VALUES: Record<RadiusPreset, string> = {
   sm: "0.5rem",
-  md: "0.625rem",
-  lg: "0.75rem",
-  xl: "1rem",
+  md: "0.75rem",
+  lg: "0.875rem",
+  xl: "1.125rem",
 };
 
 export const BRAND_PRESETS: readonly BrandPalettePreset[] = [
+  {
+    id: "cupertino",
+    primary: "#0071e3",
+    brandAccent: "#2997ff",
+    darkPrimary: "#2997ff",
+    darkAccent: "#64b5ff",
+    brandDark: "#0b1c36",
+    brandDarker: "#060f1f",
+  },
   {
     id: "indigo",
     primary: "#4338ca",
@@ -105,13 +115,13 @@ export const BRAND_PRESETS: readonly BrandPalettePreset[] = [
 export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   version: 1,
   mode: "light",
-  presetId: "indigo",
+  presetId: "cupertino",
   colors: {
-    primary: "#4338ca",
-    brandAccent: "#818cf8",
+    primary: "#0071e3",
+    brandAccent: "#2997ff",
   },
   radius: "lg",
-  sidebarVariant: "brand",
+  sidebarVariant: "surface",
   density: "comfortable",
 };
 

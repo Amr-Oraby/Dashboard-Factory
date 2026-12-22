@@ -54,19 +54,19 @@ export function SortableColumnHeader({
       onClick={handleToggle}
       data-testid={`sort-${column}`}
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        isActive && "text-primary",
+        "group inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 -ms-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground transition-all hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        isActive && "bg-primary/5 text-primary hover:bg-primary/10 hover:text-primary",
         className
       )}
     >
       <span>{label}</span>
       {isAsc ? (
-        <ArrowUp className="size-3.5 shrink-0" aria-hidden="true" />
+        <ArrowUp className="size-3.5 shrink-0 transition-transform" aria-hidden="true" />
       ) : isDesc ? (
-        <ArrowDown className="size-3.5 shrink-0" aria-hidden="true" />
+        <ArrowDown className="size-3.5 shrink-0 transition-transform" aria-hidden="true" />
       ) : (
         <ArrowUpDown
-          className="size-3.5 shrink-0 opacity-60"
+          className="size-3.5 shrink-0 opacity-45 transition-opacity group-hover:opacity-90"
           aria-hidden="true"
         />
       )}

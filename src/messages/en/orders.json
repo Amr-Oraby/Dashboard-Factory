@@ -1,0 +1,111 @@
+{
+  "title": "Orders & Transactions",
+  "subtitle": "Manage and track customer orders, payments, and fulfillment status",
+  "breadcrumbs": {
+    "home": "Home",
+    "orders": "Orders",
+    "details": "Order Details"
+  },
+  "kpi": {
+    "totalOrders": "Total Orders",
+    "totalRevenue": "Total Revenue",
+    "pendingOrders": "Pending Orders",
+    "completedOrders": "Completed Orders"
+  },
+  "status": {
+    "completed": "Completed",
+    "processing": "Processing",
+    "pending": "Pending",
+    "cancelled": "Cancelled"
+  },
+  "payment": {
+    "apple_pay": "Apple Pay",
+    "card": "Card",
+    "bank_transfer": "Bank Transfer",
+    "cod": "Cash on Delivery"
+  },
+  "filters": {
+    "searchPlaceholder": "Search by order number, customer name, or email...",
+    "status": "Status",
+    "allStatuses": "All Statuses",
+    "paymentMethod": "Payment Method",
+    "allPayments": "All Methods",
+    "dateRange": "Date Range",
+    "exportCsv": "Export CSV"
+  },
+  "table": {
+    "index": "#",
+    "orderNumber": "Order #",
+    "customer": "Customer",
+    "items": "Items",
+    "paymentMethod": "Payment",
+    "total": "Total",
+    "status": "Status",
+    "createdAt": "Order Date",
+    "actions": "Actions",
+    "empty": "No orders match your filters.",
+    "itemsCount": "{{count}} items"
+  },
+  "actions": {
+    "viewDetails": "View Details",
+    "markCompleted": "Mark Completed",
+    "delete": "Delete",
+    "exportSelected": "Export Selected",
+    "bulkDelete": "Delete Selected",
+    "backToList": "Back to Orders"
+  },
+  "deleteDialog": {
+    "title": "Delete Order",
+    "description": "Are you sure you want to delete order {{orderNumber}}? This action cannot be undone.",
+    "bulkTitle": "Delete Selected Orders",
+    "bulkDescription": "Are you sure you want to delete {{count}} selected orders? This action cannot be undone."
+  },
+  "show": {
+    "fulfillmentTitle": "Order Fulfillment Status",
+    "fulfillmentSubtitle": "Current progress for this order",
+    "steps": {
+      "pending": "Received",
+      "processing": "Processing",
+      "completed": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "infoTitle": "Order & Customer Information",
+    "orderNumber": "Order Number",
+    "customer": "Customer",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "paymentMethod": "Payment Method",
+    "createdAt": "Created At",
+    "updatedAt": "Last Updated",
+    "shippingAddress": "Shipping Address",
+    "notes": "Order Notes",
+    "noNotes": "No additional notes",
+    "customerSummary": {
+      "ordersCount": "Orders Count",
+      "totalSpent": "Total Spent",
+      "city": "City"
+    },
+    "itemsTitle": "Itemized Breakdown",
+    "itemName": "Item",
+    "sku": "SKU",
+    "quantity": "Qty",
+    "unitPrice": "Unit Price",
+    "lineTotal": "Total",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "VAT (15%)",
+    "shippingFee": "Shipping Fee",
+    "grandTotal": "Grand Total",
+    "notFoundTitle": "Order Not Found",
+    "notFoundDescription": "The requested order could not be found or may have been deleted."
+  },
+  "messages": {
+    "statusUpdated": "Order status updated successfully",
+    "deleted": "Order deleted successfully",
+    "bulkStatusUpdated": "{{count}} orders marked as completed",
+    "bulkDeleted": "{{count}} orders deleted successfully",
+    "exported": "CSV file exported successfully",
+    "actionError": "Something went wrong while performing this action"
+  },
+  "currency": "SAR"
+}

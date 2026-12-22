@@ -25,11 +25,14 @@ export function ClearFiltersButton({
   return (
     <Button
       type="button"
-      variant="outline"
+      variant="ghost"
       size="sm"
       onClick={onClear}
       data-testid="clear-all-filters"
-      className={cn("h-9 shrink-0 gap-1.5", className)}
+      className={cn(
+        "h-9 shrink-0 gap-1.5 rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground",
+        className
+      )}
     >
       <RotateCcw className="size-3.5" aria-hidden="true" />
       <span>{t("clearAll", { defaultValue: "Clear all" })}</span>

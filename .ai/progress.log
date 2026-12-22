@@ -23,3 +23,9 @@
 - Agent 3A: Wired `src/App.tsx` & `src/main.tsx`, populated 1:1 AR/EN translations (`common.json` 56 keys, `auth.json` 21 keys), added `playwright.config.ts` & `e2e/smoke.spec.ts`, authored `openspec/config.yaml` and base specs (`cookie-auth`, `direct-api-client`, `rbac-permissions`).
 - Final Gate PASSED: `typecheck`, `lint`, `build`, `test:e2e` (2/2 desktop + mobile).
 - Status: Ready for commit (`chore: initialize react-dashboard-starter factory base`).
+
+## Dashboard-Factory v3 — Cupertino Studio & Reference CRUD Modules (DONE)
+- Wave 0 (`Neon Medium`): Installed `motion`, `recharts`, and 8 new Radix UI primitives; upgraded `src/index.css` & `src/lib/theme-types.ts` (Cupertino Blue default `#0071e3`, `.apple-card`, `.glass-surface`); added `src/components/motion/MotionPrimitives.tsx` & `<MotionConfig reducedMotion="user">`; registered `orders` & `customers` i18n namespaces.
+- Wave 1 (`Helium Medium` x3): Created 10 new Radix UI primitives + polished 5 core primitives; upgraded Sidebar (`layoutId` active pill, grouped nav), Topbar, DashboardLayout (`PageTransition`), PageHeader, CommandPalette, LoginPage; upgraded CRUD kit with row selection + floating `FloatingBar` bulk action bar.
+- Wave 2 (`Helium Medium` x3): Built complete Orders module (`/orders`, `/orders/show/:id`), complete Customers module (`/customers`, `/customers/show/:id`, `/customers/update/:id`), and redesigned Apple Bento `HomePage` with Recharts `AreaChart` + `SegmentedControl`.
+- Wave 3 (`Helium Medium` + Final Gate): Expanded Playwright E2E suite (`27/27` passed) and verified 453/453 AR/EN i18n parity, `typecheck`, `lint`, and `build`.

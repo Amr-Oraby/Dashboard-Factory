@@ -4,12 +4,16 @@ import {
   Palette,
   PanelLeftClose,
   PanelLeftOpen,
+  ShoppingBag,
   UserCircle,
+  Users,
   X,
   type LucideIcon,
 } from "lucide-react";
+import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router-dom";
+import { SPRING_SNAPPY } from "@/components/motion/MotionPrimitives";
 import {
   PermissionGuard,
   usePermissions,
@@ -44,8 +48,15 @@ interface SidebarContentProps {
   brandIcon?: ReactNode;
   headerAction: ReactNode;
   isBrand: boolean;
+  pillLayoutId: string;
   onNavigate?: () => void;
 }
+
+const DEFAULT_GROUP_LABELS: Record<string, string> = {
+  overview: "Overview",
+  operations: "Operations",
+  system: "System",
+};
 
 export function useDefaultSidebarItems(): SidebarNavItem[] {
   const { t } = useTranslation("common");
@@ -57,18 +68,35 @@ export function useDefaultSidebarItems(): SidebarNavItem[] {
       to: "/",
       icon: LayoutDashboard,
       end: true,
+      group: "overview",
+    },
+    {
+      id: "orders",
+      label: t("nav.orders", { defaultValue: "Orders" }),
+      to: "/orders",
+      icon: ShoppingBag,
+      group: "operations",
+    },
+    {
+      id: "customers",
+      label: t("nav.customers", { defaultValue: "Customers" }),
+      to: "/customers",
+      icon: Users,
+      group: "operations",
     },
     {
       id: "appearance",
       label: t("nav.appearance", { defaultValue: "Appearance" }),
       to: "/appearance",
       icon: Palette,
+      group: "system",
     },
     {
       id: "profile",
       label: t("nav.profile", { defaultValue: "Profile" }),
       to: "/profile",
       icon: UserCircle,
+      group: "system",
     },
   ];
 }
@@ -80,6 +108,7 @@ function SidebarContent({
   brandIcon,
   headerAction,
   isBrand,
+  pillLayoutId,
   onNavigate,
 }: SidebarContentProps): JSX.Element {
   const { t } = useTranslation("common");
@@ -110,24 +139,39 @@ function SidebarContent({
           aria-label={collapsed ? item.label : undefined}
           className={({ isActive }) =>
             cn(
-              "group relative flex items-center rounded-lg py-2 text-start text-sm font-medium transition-all duration-150",
+              "group relative flex items-center rounded-xl py-2 text-start text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               collapsed ? "justify-center px-2" : "ps-3 pe-3",
               isBrand
                 ? isActive
-                  ? "bg-white/10 text-white shadow-sm ring-1 ring-white/15"
-                  : "text-white/75 hover:bg-white/10 hover:text-white"
+                  ? "text-white"
+                  : "text-white/70 hover:bg-white/10 hover:text-white"
                 : isActive
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "text-primary"
+                  : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
             )
           }
         >
           {({ isActive }) => (
             <>
-              {isActive && !collapsed ? (
-                <span
+              {isActive ? (
+                <motion.span
+                  layoutId={pillLayoutId}
+                  transition={SPRING_SNAPPY}
                   className={cn(
-                    "absolute inset-y-1.5 start-0 w-1 rounded-full",
+                    "absolute inset-0 rounded-xl shadow-xs",
+                    isBrand
+                      ? "bg-white/15 ring-1 ring-white/20"
+                      : "bg-primary/10 ring-1 ring-primary/15"
+                  )}
+                  aria-hidden="true"
+                />
+              ) : null}
+              {isActive && !collapsed ? (
+                <motion.span
+                  layoutId={`${pillLayoutId}-bar`}
+                  transition={SPRING_SNAPPY}
+                  className={cn(
+                    "absolute inset-y-2 start-0.5 z-10 w-0.5 rounded-full",
                     isBrand ? "bg-[var(--brand-accent)]" : "bg-primary"
                   )}
                   aria-hidden="true"
@@ -135,7 +179,7 @@ function SidebarContent({
               ) : null}
               <Icon
                 className={cn(
-                  "size-4 shrink-0 transition-transform duration-150 group-hover:scale-105",
+                  "relative z-10 size-4 shrink-0 transition-transform duration-150 group-hover:scale-105",
                   !collapsed && "me-3",
                   isBrand
                     ? isActive
@@ -147,7 +191,9 @@ function SidebarContent({
                 )}
                 aria-hidden="true"
               />
-              {!collapsed && <span className="truncate">{item.label}</span>}
+              {!collapsed ? (
+                <span className="relative z-10 truncate">{item.label}</span>
+              ) : null}
             </>
           )}
         </NavLink>
@@ -160,19 +206,19 @@ function SidebarContent({
       <div
         className={cn(
           "flex h-16 shrink-0 items-center border-b px-3",
-          isBrand ? "border-white/10" : "border-border",
+          isBrand ? "border-white/10" : "border-border/60",
           collapsed ? "justify-center" : "justify-between"
         )}
       >
-        {!collapsed && (
+        {!collapsed ? (
           <div className="flex min-w-0 items-center gap-2.5 ps-1">
             {brandIcon ?? (
               <span
                 className={cn(
-                  "flex size-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold shadow-sm",
+                  "flex size-8 shrink-0 items-center justify-center rounded-xl text-sm font-semibold shadow-sm",
                   isBrand
                     ? "bg-white/15 text-white ring-1 ring-white/25"
-                    : "bg-primary text-primary-foreground"
+                    : "bg-primary text-primary-foreground shadow-primary/20"
                 )}
               >
                 {brandTitle.charAt(0).toUpperCase()}
@@ -180,20 +226,23 @@ function SidebarContent({
             )}
             <span
               className={cn(
-                "truncate text-start text-sm font-bold tracking-tight",
+                "truncate text-start text-sm font-semibold tracking-tight",
                 isBrand ? "text-white" : "text-foreground"
               )}
             >
               {brandTitle}
             </span>
           </div>
-        )}
+        ) : null}
         {headerAction}
       </div>
 
       <nav
+        aria-label={t("sidebar.navigation", {
+          defaultValue: "Main navigation",
+        })}
         className={cn(
-          "flex-1 space-y-4 overflow-y-auto p-3",
+          "flex-1 space-y-5 overflow-y-auto overflow-x-hidden p-3",
           isBrand && "sidebar-scrollbar"
         )}
       >
@@ -211,19 +260,20 @@ function SidebarContent({
                     <p
                       className={cn(
                         "px-3 pb-1 text-start text-[11px] font-semibold uppercase tracking-wider",
-                        isBrand ? "text-white/45" : "text-muted-foreground/75"
+                        isBrand ? "text-white/45" : "text-muted-foreground/70"
                       )}
                     >
                       {t(`sidebar.groups.${groupId}`, {
-                        defaultValue: groupId,
+                        defaultValue: DEFAULT_GROUP_LABELS[groupId] ?? groupId,
                       })}
                     </p>
                   ) : (
                     <div
                       className={cn(
-                        "mx-2 my-1 border-t",
-                        isBrand ? "border-white/10" : "border-border"
+                        "mx-2 my-1.5 border-t",
+                        isBrand ? "border-white/10" : "border-border/60"
                       )}
+                      aria-hidden="true"
                     />
                   )}
                   {groupItems.map(renderItem)}
@@ -236,7 +286,7 @@ function SidebarContent({
   );
 }
 
-/** Collapsible RTL/LTR navigation sidebar supporting branded dark and surface variants. */
+/** Collapsible RTL/LTR Apple-inspired navigation sidebar supporting frosted surface and branded dark variants. */
 export function Sidebar({
   items,
   collapsed,
@@ -256,20 +306,20 @@ export function Sidebar({
   const resolvedItems = items ?? defaultItems;
 
   const asideSurfaceClass = isBrand
-    ? "bg-[var(--brand-darker)] text-white border-e border-white/10"
-    : "bg-card text-card-foreground border-e border-border";
+    ? "brand-gradient text-white border-e border-white/10"
+    : "glass-surface text-card-foreground border-e border-border/70";
 
   const actionButtonClass = isBrand
     ? "text-white/75 hover:bg-white/10 hover:text-white"
-    : "text-muted-foreground hover:bg-muted hover:text-foreground";
+    : "text-muted-foreground hover:bg-muted/80 hover:text-foreground";
 
   return (
     <>
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 transition-all duration-200 lg:flex lg:flex-col",
+          "sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 ease-out lg:flex lg:flex-col",
           asideSurfaceClass,
-          collapsed ? "w-16" : "w-64"
+          collapsed ? "w-[4.25rem]" : "w-64"
         )}
       >
         <SidebarContent
@@ -278,17 +328,23 @@ export function Sidebar({
           brandTitle={resolvedBrandTitle}
           brandIcon={brandIcon}
           isBrand={isBrand}
+          pillLayoutId="sidebar-active-pill"
           headerAction={
             <button
               type="button"
               onClick={onToggleCollapse}
+              title={
+                collapsed
+                  ? t("sidebar.expand", { defaultValue: "Expand sidebar" })
+                  : t("sidebar.collapse", { defaultValue: "Collapse sidebar" })
+              }
               aria-label={
                 collapsed
                   ? t("sidebar.expand", { defaultValue: "Expand sidebar" })
                   : t("sidebar.collapse", { defaultValue: "Collapse sidebar" })
               }
               className={cn(
-                "inline-flex size-8 items-center justify-center rounded-md transition-colors",
+                "inline-flex size-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 actionButtonClass
               )}
             >
@@ -308,16 +364,16 @@ export function Sidebar({
         />
       </aside>
 
-      {mobileOpen && (
+      {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/45 backdrop-blur-xs transition-opacity"
             onClick={onMobileClose}
             aria-hidden="true"
           />
           <aside
             className={cn(
-              "fixed inset-y-0 start-0 z-50 flex w-64 flex-col shadow-2xl transition-transform duration-200",
+              "fixed inset-y-0 start-0 z-50 flex w-64 max-w-[82vw] flex-col shadow-2xl transition-transform duration-200",
               asideSurfaceClass
             )}
           >
@@ -327,6 +383,7 @@ export function Sidebar({
               brandTitle={resolvedBrandTitle}
               brandIcon={brandIcon}
               isBrand={isBrand}
+              pillLayoutId="sidebar-mobile-active-pill"
               onNavigate={onMobileClose}
               headerAction={
                 <button
@@ -336,7 +393,7 @@ export function Sidebar({
                     defaultValue: "Close navigation menu",
                   })}
                   className={cn(
-                    "inline-flex size-8 items-center justify-center rounded-md transition-colors",
+                    "inline-flex size-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     actionButtonClass
                   )}
                 >
@@ -346,7 +403,7 @@ export function Sidebar({
             />
           </aside>
         </div>
-      )}
+      ) : null}
     </>
   );
 }

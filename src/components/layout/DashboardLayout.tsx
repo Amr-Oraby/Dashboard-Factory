@@ -1,5 +1,5 @@
 import { useState, type JSX, type ReactNode } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import {
   Sidebar,
@@ -7,6 +7,7 @@ import {
   type SidebarNavItem,
 } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
+import { PageTransition } from "@/components/motion/MotionPrimitives";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +20,7 @@ export interface DashboardLayoutProps {
   children?: ReactNode;
 }
 
-/** Responsive RTL/LTR dashboard shell combining Sidebar, Topbar, CommandPalette, and main Outlet content. */
+/** Responsive Apple-inspired RTL/LTR dashboard shell combining Sidebar, Topbar, CommandPalette, and transitioned main content. */
 export function DashboardLayout({
   navItems,
   brandTitle,
@@ -31,6 +32,7 @@ export function DashboardLayout({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const location = useLocation();
   const defaultNavItems = useDefaultSidebarItems();
   const { config } = useTheme();
 
@@ -40,7 +42,7 @@ export function DashboardLayout({
   return (
     <div
       data-density={config.density}
-      className="flex min-h-screen bg-background text-foreground"
+      className="flex min-h-screen w-full overflow-x-clip bg-background text-foreground"
     >
       <Sidebar
         items={resolvedNavItems}
@@ -61,11 +63,13 @@ export function DashboardLayout({
         />
         <main
           className={cn(
-            "flex-1",
-            isCompact ? "p-3 sm:p-4" : "p-4 sm:p-6"
+            "mx-auto w-full max-w-[1600px] flex-1 min-w-0",
+            isCompact ? "p-3 sm:p-4 lg:p-5" : "p-4 sm:p-6 lg:p-8"
           )}
         >
-          {children ?? <Outlet />}
+          <PageTransition key={location.pathname}>
+            {children ?? <Outlet />}
+          </PageTransition>
         </main>
       </div>
 

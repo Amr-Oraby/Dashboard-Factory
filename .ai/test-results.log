@@ -7,3 +7,10 @@ Branch: feat/v2-design-system
 - npm.cmd run build: PASS (dist built cleanly in 5.09s)
 - AR/EN i18n parity: PASS (common 89/89, auth 51/51, appearance 77/77)
 - npm.cmd run test:e2e: PASS (18/18 passed across desktop 1440x900, tablet 768x1024, mobile 390x844 in AR RTL and EN LTR)
+
+## Dashboard-Factory v3 (Cupertino Studio & Reusable CRUD Reference) — 2026-12-22
+- i18n AR/EN parity: PASS (`common` 134/134, `auth` 52/52, `appearance` 78/78, `orders` 85/85, `customers` 104/104 — 453/453 keys, 0 missing)
+- `npm.cmd run typecheck`: PASS (0 errors)
+- `npm.cmd run lint`: PASS (0 errors, 11 warnings)
+- `npm.cmd run build`: PASS (`tsc -b && vite build`, 2978 modules)
+- `npm.cmd run test:e2e`: PASS (**27/27** Playwright tests across desktop `1440×900`, tablet `768×1024`, mobile `390×844` in AR RTL & EN LTR)

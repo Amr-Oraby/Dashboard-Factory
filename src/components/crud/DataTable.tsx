@@ -1,12 +1,14 @@
-import { type JSX, type ReactNode } from "react";
+import { type JSX, type ReactNode, useMemo, useState } from "react";
 import {
   type ColumnDef,
+  type RowSelectionState,
   flexRender,
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Inbox, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { FloatingBar } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -17,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 export interface PaginationMeta {
   current_page: number;
@@ -33,6 +36,9 @@ export interface DataTableProps<TData> {
   onPageChange?: (page: number) => void;
   topContent?: ReactNode;
   emptyMessage?: string;
+  enableRowSelection?: boolean;
+  getRowId?: (row: TData, index: number) => string;
+  bulkActions?: (selectedRows: TData[], clearSelection: () => void) => ReactNode;
 }
 
 /** Computes the 1-based global row index across paginated table pages. */
@@ -55,16 +61,77 @@ export function DataTable<TData>({
   onPageChange,
   topContent,
   emptyMessage,
+  enableRowSelection = false,
+  getRowId,
+  bulkActions,
 }: DataTableProps<TData>): JSX.Element {
   const { t } = useTranslation("common");
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+
+  const selectionColumn = useMemo<ColumnDef<TData>>(
+    () => ({
+      id: "__select__",
+      header: ({ table: tbl }) => (
+        <div className="flex items-center justify-center">
+          <input
+            type="checkbox"
+            checked={tbl.getIsAllPageRowsSelected()}
+            ref={(el) => {
+              if (el) {
+                el.indeterminate = tbl.getIsSomePageRowsSelected();
+              }
+            }}
+            onChange={tbl.getToggleAllPageRowsSelectedHandler()}
+            aria-label={t("table.selectAll", { defaultValue: "Select all rows" })}
+            className="size-4 cursor-pointer rounded-[5px] border-input accent-primary transition-transform active:scale-95"
+          />
+        </div>
+      ),
+      cell: ({ row }) => (
+        <div className="flex items-center justify-center">
+          <input
+            type="checkbox"
+            checked={row.getIsSelected()}
+            disabled={!row.getCanSelect()}
+            onChange={row.getToggleSelectedHandler()}
+            aria-label={t("table.selectRow", { defaultValue: "Select row" })}
+            className="size-4 cursor-pointer rounded-[5px] border-input accent-primary transition-transform active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          />
+        </div>
+      ),
+      enableSorting: false,
+      enableHiding: false,
+      size: 44,
+    }),
+    [t]
+  );
+
+  const resolvedColumns = useMemo<ColumnDef<TData>[]>(
+    () => (enableRowSelection ? [selectionColumn, ...columns] : columns),
+    [columns, enableRowSelection, selectionColumn]
+  );
 
   const table = useReactTable({
     data,
-    columns,
+    columns: resolvedColumns,
     getCoreRowModel: getCoreRowModel(),
+    enableRowSelection,
+    getRowId,
+    state: {
+      rowSelection,
+    },
+    onRowSelectionChange: setRowSelection,
   });
 
-  const columnCount = Math.max(columns.length, 1);
+  const selectedRows = enableRowSelection
+    ? table.getSelectedRowModel().rows.map((row) => row.original)
+    : [];
+
+  const clearSelection = (): void => {
+    setRowSelection({});
+  };
+
+  const columnCount = Math.max(resolvedColumns.length, 1);
   const currentPage = meta?.current_page ?? 1;
   const lastPage = meta?.last_page ?? 1;
   const total = meta?.total ?? data.length;
@@ -72,19 +139,29 @@ export function DataTable<TData>({
 
   return (
     <div className="space-y-4">
-      {topContent ? <div>{topContent}</div> : null}
+      <div className="apple-card overflow-hidden rounded-2xl">
+        {topContent ? (
+          <div className="border-b border-border/60 px-4 py-3 sm:px-5">
+            {topContent}
+          </div>
+        ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-border/80 bg-card text-card-foreground shadow-xs">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow
                   key={headerGroup.id}
-                  className="hover:bg-transparent"
+                  className="border-border/60 bg-muted/30 hover:bg-muted/30"
                 >
                   {headerGroup.headers.map((header) => (
-                    <TableHead key={header.id} className="whitespace-nowrap text-start">
+                    <TableHead
+                      key={header.id}
+                      className={cn(
+                        "h-11 whitespace-nowrap text-xs font-semibold tracking-wide text-muted-foreground text-start",
+                        header.id === "__select__" && "w-11 px-3"
+                      )}
+                    >
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -100,13 +177,23 @@ export function DataTable<TData>({
             <TableBody>
               {isLoading ? (
                 Array.from({ length: SKELETON_ROW_COUNT }).map((_, rowIdx) => (
-                  <TableRow key={`skeleton-row-${rowIdx}`}>
+                  <TableRow
+                    key={`skeleton-row-${rowIdx}`}
+                    className="border-border/50"
+                  >
                     {Array.from({ length: columnCount }).map((__, colIdx) => (
                       <TableCell
                         key={`skeleton-cell-${rowIdx}-${colIdx}`}
-                        className="text-start"
+                        className={cn(
+                          "py-3.5 text-start",
+                          enableRowSelection && colIdx === 0 && "w-11 px-3"
+                        )}
                       >
-                        <Skeleton className="h-5 w-full max-w-[180px]" />
+                        {enableRowSelection && colIdx === 0 ? (
+                          <Skeleton className="mx-auto size-4 rounded-[5px]" />
+                        ) : (
+                          <Skeleton className="h-4 w-full max-w-[180px] rounded-md" />
+                        )}
                       </TableCell>
                     ))}
                   </TableRow>
@@ -116,10 +203,19 @@ export function DataTable<TData>({
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() ? "selected" : undefined}
-                    className="transition-colors hover:bg-muted/40"
+                    className={cn(
+                      "border-border/50 transition-colors hover:bg-muted/40",
+                      row.getIsSelected() && "bg-primary/5 hover:bg-primary/10"
+                    )}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id} className="text-start">
+                      <TableCell
+                        key={cell.id}
+                        className={cn(
+                          "py-3 text-start",
+                          cell.column.id === "__select__" && "w-11 px-3"
+                        )}
+                      >
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()
@@ -130,61 +226,109 @@ export function DataTable<TData>({
                 ))
               ) : (
                 <TableRow className="hover:bg-transparent">
-                  <TableCell
-                    colSpan={columnCount}
-                    className="h-24 text-center text-sm text-muted-foreground"
-                  >
-                    {emptyMessage ??
-                      t("table.empty", { defaultValue: "No data found." })}
+                  <TableCell colSpan={columnCount} className="h-36 text-center">
+                    <div className="flex flex-col items-center justify-center gap-2 text-muted-foreground">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-muted/60">
+                        <Inbox className="size-5 opacity-70" aria-hidden="true" />
+                      </span>
+                      <p className="text-sm font-medium">
+                        {emptyMessage ??
+                          t("table.empty", { defaultValue: "No data found." })}
+                      </p>
+                    </div>
                   </TableCell>
                 </TableRow>
               )}
             </TableBody>
           </Table>
         </div>
+
+        {showPagination ? (
+          <div className="flex flex-col gap-3 border-t border-border/60 bg-muted/20 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <p className="text-center text-xs font-medium tabular-nums text-muted-foreground sm:text-start">
+              {t("table.paginationSummary", {
+                current: currentPage,
+                last: lastPage,
+                total,
+                defaultValue: `Page ${currentPage} of ${lastPage} (${total} total)`,
+              })}
+            </p>
+
+            <div className="flex items-center justify-center gap-2 sm:justify-end">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 rounded-lg text-xs tabular-nums"
+                disabled={isLoading || currentPage <= 1 || !onPageChange}
+                onClick={() => onPageChange?.(currentPage - 1)}
+              >
+                <ChevronLeft
+                  className="me-1 size-3.5 rtl:rotate-180"
+                  aria-hidden="true"
+                />
+                {t("table.previous", { defaultValue: "Previous" })}
+              </Button>
+
+              <span className="min-w-12 text-center text-xs font-semibold tabular-nums text-foreground">
+                {currentPage} / {lastPage}
+              </span>
+
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 rounded-lg text-xs tabular-nums"
+                disabled={isLoading || currentPage >= lastPage || !onPageChange}
+                onClick={() => onPageChange?.(currentPage + 1)}
+              >
+                {t("table.next", { defaultValue: "Next" })}
+                <ChevronRight
+                  className="ms-1 size-3.5 rtl:rotate-180"
+                  aria-hidden="true"
+                />
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </div>
 
-      {showPagination ? (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-center text-sm tabular-nums text-muted-foreground sm:text-start">
-            {t("table.paginationSummary", {
-              current: currentPage,
-              last: lastPage,
-              total,
-              defaultValue: `Page ${currentPage} of ${lastPage} (${total} total)`,
-            })}
-          </p>
+      {enableRowSelection ? (
+        <FloatingBar visible={selectedRows.length > 0}>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums text-foreground">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-2 text-xs font-bold text-primary-foreground">
+              {selectedRows.length}
+            </span>
+            <span className="hidden sm:inline">
+              {t("table.selected", {
+                count: selectedRows.length,
+                defaultValue: "selected",
+              })}
+            </span>
+          </span>
 
-          <div className="flex items-center justify-center gap-2 sm:justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={isLoading || currentPage <= 1 || !onPageChange}
-              onClick={() => onPageChange?.(currentPage - 1)}
-            >
-              <ChevronLeft
-                className="me-1 size-4 rtl:rotate-180"
-                aria-hidden="true"
-              />
-              {t("table.previous", { defaultValue: "Previous" })}
-            </Button>
+          {bulkActions ? (
+            <>
+              <span className="h-5 w-px bg-border/80" aria-hidden="true" />
+              <div className="flex items-center gap-2">
+                {bulkActions(selectedRows, clearSelection)}
+              </div>
+            </>
+          ) : null}
 
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={isLoading || currentPage >= lastPage || !onPageChange}
-              onClick={() => onPageChange?.(currentPage + 1)}
-            >
-              {t("table.next", { defaultValue: "Next" })}
-              <ChevronRight
-                className="ms-1 size-4 rtl:rotate-180"
-                aria-hidden="true"
-              />
-            </Button>
-          </div>
-        </div>
+          <span className="h-5 w-px bg-border/80" aria-hidden="true" />
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={clearSelection}
+            className="h-8 gap-1 rounded-lg px-2.5 text-xs text-muted-foreground hover:text-foreground"
+          >
+            <X className="size-3.5" aria-hidden="true" />
+            <span>{t("table.clearSelection", { defaultValue: "Clear" })}</span>
+          </Button>
+        </FloatingBar>
       ) : null}
     </div>
   );

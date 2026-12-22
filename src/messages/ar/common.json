@@ -3,7 +3,12 @@
     "title": "لوحة التحكم"
   },
   "nav": {
+    "overview": "نظرة عامة",
+    "operations": "العمليات",
+    "system": "النظام",
     "dashboard": "لوحة التحكم",
+    "orders": "الطلبات",
+    "customers": "العملاء",
     "appearance": "المظهر",
     "profile": "الملف الشخصي"
   },
@@ -130,6 +135,62 @@
         "env": "اضبط VITE_API_URL و VITE_WEBSITE_URL الاختياري في ملف .env.",
         "modules": "أضف وحدات المشروع داخل src/features/ وسجّل المسارات."
       }
+    }
+  },
+  "home": {
+    "quickLinks": {
+      "orders": "عرض الطلبات",
+      "customers": "العملاء",
+      "appearance": "استوديو المظهر"
+    },
+    "kpi": {
+      "revenue": "إجمالي الإيرادات",
+      "revenueTrend": "+12.4%",
+      "revenueHint": "مقارنة بالفترة السابقة",
+      "orders": "الطلبات النشطة",
+      "ordersTrend": "+6.8%",
+      "ordersHint": "طلبات قيد التجهيز والشحن",
+      "customers": "إجمالي العملاء",
+      "customersTrend": "+9.2%",
+      "customersHint": "حسابات جديدة وعائدة",
+      "conversion": "معدل التحويل",
+      "conversionTrend": "+0.4%",
+      "conversionHint": "متوسط إتمام عمليات الشراء"
+    },
+    "revenue": {
+      "title": "الإيرادات والنشاط",
+      "description": "تابع نمو الإيرادات وحركة الطلبات عبر الفترات الزمنية.",
+      "seriesRevenue": "الإيرادات",
+      "seriesActivity": "النشاط",
+      "rangeLabel": "اختر الفترة الزمنية للرسم البياني"
+    },
+    "ranges": {
+      "7d": "7 أيام",
+      "30d": "30 يوماً",
+      "90d": "90 يوماً",
+      "1y": "سنة"
+    },
+    "recentOrders": {
+      "title": "أحدث الطلبات",
+      "description": "آخر مشتريات العملاء وحالة التنفيذ.",
+      "viewAll": "عرض الكل"
+    },
+    "statuses": {
+      "completed": "مكتمل",
+      "processing": "قيد التجهيز",
+      "pending": "قيد الانتظار",
+      "shipped": "تم الشحن"
+    },
+    "goals": {
+      "title": "أهداف الأداء",
+      "description": "الأهداف ربع السنوية وروابط سريعة.",
+      "revenueGoal": "هدف الإيرادات ربع السنوي",
+      "fulfillmentGoal": "معدل التنفيذ في الموعد",
+      "satisfactionGoal": "مؤشر رضا العملاء",
+      "teamLabel": "الفريق النشط",
+      "teamCount": "14 عضواً متصلاً",
+      "customizeTheme": "تخصيص المظهر",
+      "manageCustomers": "إدارة العملاء"
     }
   }
 }
