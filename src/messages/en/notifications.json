@@ -1,0 +1,12 @@
+{
+  "push": {
+    "promptTitle": "Enable Push Notifications",
+    "promptDescription": "Get instant alerts for new orders, customer activity, and important updates.",
+    "enable": "Enable",
+    "later": "Later",
+    "defaultTitle": "New Notification",
+    "view": "View",
+    "permissionGranted": "Push notifications enabled",
+    "permissionDenied": "Notifications were blocked in your browser settings"
+  }
+}

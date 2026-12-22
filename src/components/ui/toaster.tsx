@@ -3,6 +3,7 @@ import { AlertCircle, Bell, Check, Info } from "lucide-react";
 import { useToast, type ToastVariant } from "@/lib/toast";
 import {
   Toast,
+  ToastAction,
   ToastClose,
   ToastDescription,
   ToastProvider,
@@ -40,7 +41,7 @@ export function Toaster(): JSX.Element {
 
   return (
     <ToastProvider>
-      {toasts.map(({ id, title, description, variant }) => {
+      {toasts.map(({ id, title, description, variant, action }) => {
         const visual = getToastVisual(variant);
         const Icon = visual.icon;
 
@@ -73,6 +74,20 @@ export function Toaster(): JSX.Element {
                 >
                   {description}
                 </ToastDescription>
+              ) : null}
+              {action ? (
+                <div className="mt-2">
+                  <ToastAction
+                    altText={action.label}
+                    onClick={() => {
+                      action.onClick();
+                      dismiss(id);
+                    }}
+                    className="h-7 rounded-lg border-primary/25 bg-primary/10 px-2.5 text-xs font-medium text-primary hover:bg-primary/20"
+                  >
+                    {action.label}
+                  </ToastAction>
+                </div>
               ) : null}
             </div>
 

@@ -1,3 +1,4 @@
+import { getDeviceTokenForAuth } from "@/features/notifications/fcm";
 import { apiClient, hasApiBaseUrl } from "@/lib/apiClient";
 import type { LoginPayload, LoginResponse } from "./types";
 
@@ -22,9 +23,16 @@ export async function loginRequest(payload: LoginPayload): Promise<LoginResponse
     };
   }
 
+  const deviceToken = getDeviceTokenForAuth();
+  const body: LoginPayload = {
+    email: payload.email,
+    password: payload.password,
+    ...(deviceToken ? { device_token: deviceToken, type: "web" as const } : {}),
+  };
+
   return apiClient<LoginResponse>("/api/login", {
     method: "POST",
-    body: payload,
+    body,
     skipAuthRedirect: true,
   });
 }
@@ -34,7 +42,11 @@ export async function logoutRequest(): Promise<void> {
     return;
   }
 
+  const deviceToken = getDeviceTokenForAuth();
   await apiClient<void>("/api/logout", {
     method: "POST",
+    ...(deviceToken
+      ? { body: { device_token: deviceToken, type: "web" as const } }
+      : {}),
   });
 }

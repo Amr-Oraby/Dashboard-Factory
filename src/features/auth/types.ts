@@ -1,6 +1,8 @@
 export interface LoginPayload {
   email: string;
   password: string;
+  device_token?: string;
+  type?: "web";
 }
 
 export interface AuthUser {

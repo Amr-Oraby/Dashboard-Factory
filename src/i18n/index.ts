@@ -5,11 +5,13 @@ import arAppearance from "@/messages/ar/appearance.json";
 import arAuth from "@/messages/ar/auth.json";
 import arCommon from "@/messages/ar/common.json";
 import arCustomers from "@/messages/ar/customers.json";
+import arNotifications from "@/messages/ar/notifications.json";
 import arOrders from "@/messages/ar/orders.json";
 import enAppearance from "@/messages/en/appearance.json";
 import enAuth from "@/messages/en/auth.json";
 import enCommon from "@/messages/en/common.json";
 import enCustomers from "@/messages/en/customers.json";
+import enNotifications from "@/messages/en/notifications.json";
 import enOrders from "@/messages/en/orders.json";
 
 export const SUPPORTED_LANGUAGES = ["ar", "en"] as const;
@@ -25,6 +27,7 @@ export const resources = {
     appearance: arAppearance,
     orders: arOrders,
     customers: arCustomers,
+    notifications: arNotifications,
   },
   en: {
     common: enCommon,
@@ -32,6 +35,7 @@ export const resources = {
     appearance: enAppearance,
     orders: enOrders,
     customers: enCustomers,
+    notifications: enNotifications,
   },
 } as const;
 
@@ -66,7 +70,7 @@ void i18n.use(initReactI18next).init({
   lng: initialLanguage,
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: "common",
-  ns: ["common", "auth", "appearance", "orders", "customers"],
+  ns: ["common", "auth", "appearance", "orders", "customers", "notifications"],
   interpolation: {
     escapeValue: false,
   },

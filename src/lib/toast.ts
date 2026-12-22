@@ -2,11 +2,17 @@ import { useSyncExternalStore } from "react";
 
 export type ToastVariant = "default" | "success" | "destructive" | "info";
 
+export interface ToastActionConfig {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastItem {
   id: string;
   title?: string;
   description: string;
   variant?: ToastVariant;
+  action?: ToastActionConfig;
 }
 
 export interface CreateToastOptions {
@@ -14,6 +20,7 @@ export interface CreateToastOptions {
   title?: string;
   description: string;
   variant?: ToastVariant;
+  action?: ToastActionConfig;
 }
 
 export type ToastInput = string | Omit<CreateToastOptions, "variant">;
@@ -56,6 +63,7 @@ function createToast(options: CreateToastOptions): string {
     title: options.title,
     description: options.description,
     variant: options.variant ?? "default",
+    action: options.action,
   };
 
   const existingIndex = toastsState.findIndex((item) => item.id === id);

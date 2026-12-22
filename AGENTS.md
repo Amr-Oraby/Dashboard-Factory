@@ -27,6 +27,7 @@ Invoke the relevant skill when working on these workflows:
 | Day-0 client branding, CSS tokens & Appearance Studio (`/appearance`) | `brand-bootstrap` |
 | Responsive (`390×844`, `768×1024`, `1440×900`) & AR/EN RTL visual QA | `responsive-rtl-audit` |
 | Scaffolding a new CRUD module end-to-end | `crud-module-scaffold` |
+| Configuring Firebase Web Push (FCM) per client project | `push-notification-dashboard` |
 
 ## Universal Core Rules
 

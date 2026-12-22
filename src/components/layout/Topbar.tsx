@@ -11,7 +11,15 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { AlertsBellPopover } from "@/features/auth/components/AlertsBellPopover";
+import {
+  AlertsBellPopover,
+  type AlertNotificationItem,
+} from "@/features/auth/components/AlertsBellPopover";
+import {
+  markAllNotificationsRead,
+  markNotificationRead,
+  useLiveNotifications,
+} from "@/features/notifications/store";
 import { removeToken } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -35,6 +43,15 @@ export function Topbar({
   const { resolvedMode, toggleMode } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const liveNotifications = useLiveNotifications();
+
+  function handleSelectAlert(item: AlertNotificationItem): void {
+    markNotificationRead(item.id);
+    const matched = liveNotifications.find((n) => n.id === item.id);
+    if (matched?.url) {
+      navigate(matched.url);
+    }
+  }
 
   const currentLang = (
     i18n.resolvedLanguage ?? i18n.language ?? "ar"
@@ -168,7 +185,11 @@ export function Topbar({
           )}
         </button>
 
-        <AlertsBellPopover />
+        <AlertsBellPopover
+          items={liveNotifications}
+          onSelectItem={handleSelectAlert}
+          onMarkAllRead={markAllNotificationsRead}
+        />
 
         <div ref={menuRef} className="relative">
           <button

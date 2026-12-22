@@ -8,6 +8,7 @@ import {
 } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { PageTransition } from "@/components/motion/MotionPrimitives";
+import { PushNotificationListener } from "@/features/notifications/components/PushNotificationListener";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -78,6 +79,8 @@ export function DashboardLayout({
         onOpenChange={setCommandOpen}
         items={resolvedNavItems}
       />
+
+      <PushNotificationListener />
     </div>
   );
 }
