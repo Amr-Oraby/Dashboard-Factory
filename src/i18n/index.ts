@@ -1,8 +1,10 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
+import arAppearance from "@/messages/ar/appearance.json";
 import arAuth from "@/messages/ar/auth.json";
 import arCommon from "@/messages/ar/common.json";
+import enAppearance from "@/messages/en/appearance.json";
 import enAuth from "@/messages/en/auth.json";
 import enCommon from "@/messages/en/common.json";
 
@@ -16,10 +18,12 @@ export const resources = {
   ar: {
     common: arCommon,
     auth: arAuth,
+    appearance: arAppearance,
   },
   en: {
     common: enCommon,
     auth: enAuth,
+    appearance: enAppearance,
   },
 } as const;
 
@@ -54,7 +58,7 @@ void i18n.use(initReactI18next).init({
   lng: initialLanguage,
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: "common",
-  ns: ["common", "auth"],
+  ns: ["common", "auth", "appearance"],
   interpolation: {
     escapeValue: false,
   },
