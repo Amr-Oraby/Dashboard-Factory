@@ -1,0 +1,105 @@
+{
+  "page": {
+    "title": "Appearance Studio",
+    "description": "Customize brand palettes, surface styles, and preview live UI tokens across your dashboard."
+  },
+  "actions": {
+    "reset": "Reset to Default",
+    "export": "Export CSS Tokens"
+  },
+  "presets": {
+    "title": "Brand Palette Presets",
+    "description": "Select a curated color system to apply across buttons, navigation, and highlights.",
+    "active": "Active",
+    "customBadge": "Custom",
+    "applied": "{{name}} palette applied.",
+    "items": {
+      "indigo": "Indigo",
+      "burgundy": "Burgundy",
+      "emerald": "Emerald",
+      "ocean": "Ocean",
+      "amber": "Amber",
+      "plum": "Plum"
+    }
+  },
+  "customColors": {
+    "title": "Custom Brand Colors",
+    "description": "Fine-tune primary and accent hex colors. Editing switches the active preset to Custom.",
+    "primaryLabel": "Primary Color",
+    "primaryHint": "Drives buttons, active links, focus rings, and featured gradients.",
+    "accentLabel": "Brand Accent Color",
+    "accentHint": "Highlights subtle indicators, badges, and dark-mode contrast accents.",
+    "invalidHex": "Enter a valid 3- or 6-digit hex code (e.g. #4338ca).",
+    "contrastLabel": "Foreground contrast",
+    "contrastWhite": "White text",
+    "contrastDark": "Dark text"
+  },
+  "surface": {
+    "title": "Surface & Layout Style",
+    "description": "Control theme polarity, corner rounding, sidebar chrome, and interface spacing.",
+    "mode": {
+      "label": "Theme Mode",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "radius": {
+      "label": "Border Radius",
+      "sm": "SM",
+      "md": "MD",
+      "lg": "LG",
+      "xl": "XL"
+    },
+    "sidebar": {
+      "label": "Sidebar Style",
+      "brand": "Brand Rail",
+      "brandHint": "Rich dark branded gradient navigation rail.",
+      "surface": "Card Surface",
+      "surfaceHint": "Clean neutral card surface matching main workspace."
+    },
+    "density": {
+      "label": "Layout Density",
+      "comfortable": "Comfortable",
+      "comfortableHint": "Balanced spacing ideal for daily operations.",
+      "compact": "Compact",
+      "compactHint": "Tighter rhythm to fit more data on screen."
+    }
+  },
+  "preview": {
+    "title": "Live Theme Preview",
+    "description": "Real factory primitives styled with your active tokens.",
+    "modeBadge": "{{mode}} mode",
+    "kpiFeaturedLabel": "Active Volume",
+    "kpiFeaturedValue": "$148,250",
+    "kpiFeaturedHint": "+12.4% vs last month",
+    "kpiSuccessLabel": "Conversion Rate",
+    "kpiSuccessValue": "94.2%",
+    "kpiSuccessHint": "Above target threshold",
+    "buttonsLabel": "Semantic Buttons",
+    "btnPrimary": "Primary",
+    "btnSecondary": "Secondary",
+    "btnOutline": "Outline",
+    "btnDestructive": "Destructive",
+    "badgesLabel": "Semantic Badges",
+    "badgeDefault": "Featured",
+    "badgeSecondary": "Queued",
+    "badgeOutline": "Draft",
+    "tileLabel": "API Workspace Endpoint",
+    "tileValue": "https://api.dashboard.factory/v2",
+    "testToastButton": "Test Notification",
+    "testToastTitle": "Theme preview",
+    "testToastMessage": "Notifications reflect your active palette and radius tokens."
+  },
+  "exportDialog": {
+    "title": "Export CSS Theme Tokens",
+    "description": "Copy these CSS custom properties into your stylesheet to reuse this exact light and dark theme.",
+    "copy": "Copy CSS",
+    "copied": "Copied",
+    "copiedToast": "CSS tokens copied to clipboard.",
+    "copyErrorToast": "Unable to copy automatically. Select the code and copy manually.",
+    "close": "Close"
+  },
+  "toast": {
+    "reset": "Appearance settings reset to default."
+  }
+}

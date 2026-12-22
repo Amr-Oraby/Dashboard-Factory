@@ -18,6 +18,12 @@ export default defineConfig({
       },
     },
     {
+      name: "tablet",
+      use: {
+        viewport: { width: 768, height: 1024 },
+      },
+    },
+    {
       name: "mobile",
       use: {
         viewport: { width: 390, height: 844 },
@@ -25,7 +31,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev -- --port 5173 --host 127.0.0.1",
+    command: "npx vite --port 5173 --host 127.0.0.1",
     url: "http://127.0.0.1:5173",
     reuseExistingServer: !process.env.CI,
   },

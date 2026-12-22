@@ -3,7 +3,9 @@
     "title": "لوحة التحكم"
   },
   "nav": {
-    "dashboard": "لوحة التحكم"
+    "dashboard": "لوحة التحكم",
+    "appearance": "المظهر",
+    "profile": "الملف الشخصي"
   },
   "sidebar": {
     "expand": "توسيع القائمة الجانبية",
@@ -12,7 +14,25 @@
   },
   "topbar": {
     "openMenu": "فتح قائمة التنقل",
+    "toggleTheme": "تبديل المظهر",
+    "profile": "الملف الشخصي",
     "switchLanguage": "تغيير اللغة"
+  },
+  "commandPalette": {
+    "title": "التنقل السريع",
+    "trigger": "انتقال سريع...",
+    "description": "انتقل إلى أي صفحة مصرح لك بالوصول إليها",
+    "placeholder": "ابحث عن الصفحات والوحدات...",
+    "empty": "لا توجد صفحات مطابقة."
+  },
+  "alerts": {
+    "triggerLabel": "الإشعارات",
+    "title": "الإشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "loadError": "تعذر تحميل الإشعارات.",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد إشعارات بعد.",
+    "unreadDot": "غير مقروء"
   },
   "language": {
     "ar": "العربية",
@@ -37,7 +57,14 @@
     "actions": "الإجراءات"
   },
   "filter": {
-    "all": "الكل"
+    "all": "الكل",
+    "datePresets": "نطاقات التاريخ السريعة",
+    "presets": {
+      "today": "اليوم",
+      "last7Days": "7 أيام",
+      "last30Days": "30 يوماً",
+      "thisMonth": "هذا الشهر"
+    }
   },
   "search": {
     "placeholder": "بحث...",
@@ -85,6 +112,24 @@
       "ordersChange": "+4.1% مقارنة بالشهر الماضي",
       "activity": "معدل التحويل",
       "activityChange": "+0.4% مقارنة بالشهر الماضي"
+    },
+    "quickActions": {
+      "title": "إجراءات سريعة",
+      "description": "انتقل مباشرة إلى إعدادات هوية لوحة التحكم وحسابك.",
+      "appearanceTitle": "استوديو المظهر والتخصيص",
+      "appearanceDescription": "تخصيص الألوان والقوالب والكثافة ونمط القائمة الجانبية.",
+      "profileTitle": "الحساب والملف الشخصي",
+      "profileDescription": "تحديث البيانات الشخصية والصورة وكلمة المرور."
+    },
+    "starterGuide": {
+      "title": "دليل البداية",
+      "description": "خطوات مقترحة عند إطلاق لوحة تحكم جديدة.",
+      "items": {
+        "theme": "اختر قالب العلامة التجارية ونمط القائمة من صفحة المظهر.",
+        "loginBg": "استبدل ملف public/login-bg.svg بصورة الخلفية الخاصة بك.",
+        "env": "اضبط VITE_API_URL و VITE_WEBSITE_URL الاختياري في ملف .env.",
+        "modules": "أضف وحدات المشروع داخل src/features/ وسجّل المسارات."
+      }
     }
   }
 }

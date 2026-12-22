@@ -74,73 +74,79 @@ export function DataTable<TData>({
     <div className="space-y-4">
       {topContent ? <div>{topContent}</div> : null}
 
-      <div className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id} className="text-start">
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-
-          <TableBody>
-            {isLoading ? (
-              Array.from({ length: SKELETON_ROW_COUNT }).map((_, rowIdx) => (
-                <TableRow key={`skeleton-row-${rowIdx}`}>
-                  {Array.from({ length: columnCount }).map((__, colIdx) => (
-                    <TableCell
-                      key={`skeleton-cell-${rowIdx}-${colIdx}`}
-                      className="text-start"
-                    >
-                      <Skeleton className="h-5 w-full max-w-[180px]" />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : table.getRowModel().rows.length > 0 ? (
-              table.getRowModel().rows.map((row) => (
+      <div className="overflow-hidden rounded-2xl border border-border/80 bg-card text-card-foreground shadow-xs">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() ? "selected" : undefined}
+                  key={headerGroup.id}
+                  className="hover:bg-transparent"
                 >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="text-start">
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext()
-                      )}
-                    </TableCell>
+                  {headerGroup.headers.map((header) => (
+                    <TableHead key={header.id} className="whitespace-nowrap text-start">
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext()
+                          )}
+                    </TableHead>
                   ))}
                 </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columnCount}
-                  className="h-24 text-center text-sm text-muted-foreground"
-                >
-                  {emptyMessage ??
-                    t("table.empty", { defaultValue: "No data found." })}
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
+              ))}
+            </TableHeader>
+
+            <TableBody>
+              {isLoading ? (
+                Array.from({ length: SKELETON_ROW_COUNT }).map((_, rowIdx) => (
+                  <TableRow key={`skeleton-row-${rowIdx}`}>
+                    {Array.from({ length: columnCount }).map((__, colIdx) => (
+                      <TableCell
+                        key={`skeleton-cell-${rowIdx}-${colIdx}`}
+                        className="text-start"
+                      >
+                        <Skeleton className="h-5 w-full max-w-[180px]" />
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : table.getRowModel().rows.length > 0 ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableRow
+                    key={row.id}
+                    data-state={row.getIsSelected() ? "selected" : undefined}
+                    className="transition-colors hover:bg-muted/40"
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="text-start">
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext()
+                        )}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow className="hover:bg-transparent">
+                  <TableCell
+                    colSpan={columnCount}
+                    className="h-24 text-center text-sm text-muted-foreground"
+                  >
+                    {emptyMessage ??
+                      t("table.empty", { defaultValue: "No data found." })}
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       {showPagination ? (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-start text-sm text-muted-foreground">
+          <p className="text-center text-sm tabular-nums text-muted-foreground sm:text-start">
             {t("table.paginationSummary", {
               current: currentPage,
               last: lastPage,
@@ -149,7 +155,7 @@ export function DataTable<TData>({
             })}
           </p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center gap-2 sm:justify-end">
             <Button
               type="button"
               variant="outline"

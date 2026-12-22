@@ -22,7 +22,27 @@ Always reuse `@/components/crud/DataTable` with `@tanstack/react-table` `ColumnD
 
 ---
 
-## 2. URL Filters, Search & Pagination
+## 2. List vs Detail Payload Verification
+
+Before defining table columns or `types.ts`:
+- **Always verify list (`GET /admin/<resource>`) response fields separately from show (`GET /admin/<resource>/:id`) response fields** in `docs/api-audit/endpoints/<domain>.md`.
+- Laravel APIs commonly omit nested relations, notes, media arrays, or secondary timestamps in the index endpoint while returning them on the show endpoint.
+- Never assume a column field exists on list rows just because it appears in the show response.
+
+---
+
+## 3. Table Density & Truncation
+
+Keep index tables scannable, single-line where possible, and free of cramped vertical stacking:
+
+- **One Concept per Cell:** Never stack phone numbers under names, emails under titles, or rejection reasons under status badges. Give important fields their own column or move secondary context to the `/[feature]/show/:id` page.
+- **Truncate Long Text:** For long names, descriptions, or addresses, apply truncation classes (`max-w-[220px] truncate`) and include a native hover `title={value}` tooltip so the full value stays accessible.
+- **Consistent Null Fallback:** Always render `—` (em-dash) for `null`, `undefined`, or empty string cells. Never leave a cell blank or mix `"-"`, `"N/A"`, and `"null"`.
+- **Inline LTR Values in RTL:** Wrap phone numbers, emails, SKUs, codes, and IDs in an inline `<span dir="ltr">` inside table cells (never put `dir="ltr"` on `<div>`, `<p>`, or `<td>`).
+
+---
+
+## 4. URL Filters, Search & Pagination
 
 Keep list state in the URL via `useSearchParams()` from `react-router-dom` so reloads and back-navigation preserve filters:
 
@@ -37,9 +57,20 @@ Keep list state in the URL via `useSearchParams()` from `react-router-dom` so re
    Include every filter/search/page param in both the React Query `queryKey` and the `api.ts` `URLSearchParams` builder so changing any filter refetches cleanly.
 3. **Page Change Handler:**
    Update `page` in `searchParams` while preserving existing filter params.
-4. **Toolbar (`topContent`):**
-   Render `<UrlSearch>` and `<UrlFilter>` inside `DataTable`'s `topContent` slot:
+4. **Single-Line Compact Filter Bar (`topContent`):**
+   - Keep the toolbar compact on a **single line** on desktop: **at most 4 core filters** + `<UrlSearch>` + inline `<ClearFiltersButton>` at the end (`@/components/crud/ClearFiltersButton`).
+   - When quick date presets (`Today`, `7d`, `30d`, `This Month`) are needed, render `<DateRangePresetBar />` (`@/components/crud/DateRangePresetBar`) **above** the filter/table row instead of crowding the filter bar.
+   - **Avoid `ActiveFiltersBar` chip rows** beneath the toolbar — they add vertical clutter without helping scan density.
    ```tsx
+   import { ClearFiltersButton } from "@/components/crud/ClearFiltersButton";
+   import { DateRangePresetBar } from "@/components/crud/DateRangePresetBar";
+   import { UrlFilter } from "@/components/crud/UrlFilter";
+   import { UrlSearch } from "@/components/crud/UrlSearch";
+
+   // Optional: render above DataTable when date presets are needed
+   <DateRangePresetBar fromParam="date_from" toParam="date_to" />
+
+   // Inside DataTable topContent:
    topContent={
      <div className="flex flex-wrap items-center gap-3">
        <UrlSearch placeholder={t("searchPlaceholder")} />
@@ -50,6 +81,11 @@ Keep list state in the URL via `useSearchParams()` from `react-router-dom` so re
            { label: t("active"), value: "1" },
            { label: t("inactive"), value: "0" },
          ]}
+       />
+       <ClearFiltersButton
+         hasActiveFilters={hasActiveFilters}
+         onClear={handleClearFilters}
+         className="ms-auto"
        />
      </div>
    }

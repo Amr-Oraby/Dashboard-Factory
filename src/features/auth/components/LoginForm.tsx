@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,33 +33,47 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div className="space-y-2 text-start">
-        <Label htmlFor="email">
+        <Label htmlFor="email" className="block text-xs font-medium text-white/90">
           {t("email", { defaultValue: "Email" })}
         </Label>
-        <Input
-          id="email"
-          type="email"
-          autoComplete="email"
-          dir="ltr"
-          placeholder={t("emailPlaceholder", {
-            defaultValue: "admin@example.com",
-          })}
-          disabled={isPending}
-          aria-invalid={Boolean(errors.email)}
-          {...register("email")}
-        />
+        <div className="relative">
+          <Mail
+            className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-4 text-white/45"
+            aria-hidden="true"
+          />
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            dir="ltr"
+            placeholder={t("emailPlaceholder", {
+              defaultValue: "admin@example.com",
+            })}
+            disabled={isPending}
+            aria-invalid={Boolean(errors.email)}
+            className="login-dark-input h-10 rounded-xl border-white/15 bg-white/[0.06] ps-10 text-xs text-white placeholder:text-white/40 transition-all hover:border-white/25 hover:bg-white/[0.08] focus-visible:border-[var(--brand-accent)] focus-visible:bg-[var(--brand-dark)] focus-visible:ring-4 focus-visible:ring-[var(--brand-accent)]/25"
+            {...register("email")}
+          />
+        </div>
         {errors.email?.message ? (
-          <p className="text-xs font-medium text-destructive text-start">
+          <p className="text-start text-xs font-medium text-destructive">
             {t(errors.email.message, { defaultValue: errors.email.message })}
           </p>
         ) : null}
       </div>
 
       <div className="space-y-2 text-start">
-        <Label htmlFor="password">
+        <Label
+          htmlFor="password"
+          className="block text-xs font-medium text-white/90"
+        >
           {t("password", { defaultValue: "Password" })}
         </Label>
         <div className="relative">
+          <Lock
+            className="pointer-events-none absolute inset-y-0 start-3.5 my-auto size-4 text-white/45"
+            aria-hidden="true"
+          />
           <Input
             id="password"
             type={showPassword ? "text" : "password"}
@@ -70,7 +84,7 @@ export function LoginForm() {
             })}
             disabled={isPending}
             aria-invalid={Boolean(errors.password)}
-            className="pe-10"
+            className="login-dark-input h-10 rounded-xl border-white/15 bg-white/[0.06] ps-10 pe-10 text-xs text-white placeholder:text-white/40 transition-all hover:border-white/25 hover:bg-white/[0.08] focus-visible:border-[var(--brand-accent)] focus-visible:bg-[var(--brand-dark)] focus-visible:ring-4 focus-visible:ring-[var(--brand-accent)]/25"
             {...register("password")}
           />
           <button
@@ -82,7 +96,7 @@ export function LoginForm() {
                 ? t("hidePassword", { defaultValue: "Hide password" })
                 : t("showPassword", { defaultValue: "Show password" })
             }
-            className="absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground hover:text-foreground"
+            className="absolute inset-y-0 end-0 flex items-center pe-3 text-white/50 transition-colors hover:text-white"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" />
@@ -92,7 +106,7 @@ export function LoginForm() {
           </button>
         </div>
         {errors.password?.message ? (
-          <p className="text-xs font-medium text-destructive text-start">
+          <p className="text-start text-xs font-medium text-destructive">
             {t(errors.password.message, {
               defaultValue: errors.password.message,
             })}
@@ -100,10 +114,14 @@ export function LoginForm() {
         ) : null}
       </div>
 
-      <Button type="submit" className="w-full" disabled={isPending}>
+      <Button
+        type="submit"
+        className="brand-gradient mt-1 h-10 w-full rounded-xl text-xs font-semibold text-white shadow-lg ring-1 ring-white/15 transition-all hover:brightness-110 active:scale-[0.99]"
+        disabled={isPending}
+      >
         {isPending ? (
           <>
-            <Loader2 className="h-4 w-4 me-2 animate-spin" />
+            <Loader2 className="me-2 h-4 w-4 animate-spin" />
             {t("signingIn", { defaultValue: "Signing in..." })}
           </>
         ) : (
