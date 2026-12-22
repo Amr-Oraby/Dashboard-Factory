@@ -35,16 +35,31 @@ Every protected module must enforce permissions at **all 4 layers** using the ex
 
 ---
 
-## 3. RTL/LTR & Semantic Tailwind v4 Tokens
+## 3. Theming (`ThemeProvider` & Appearance Studio)
+
+- **Global Provider:** Theme mode, brand palette tokens, and surface presets are managed by `ThemeProvider` (`src/lib/theme.tsx`).
+- **Appearance Studio (`/appearance`):** Built-in live editor (`src/pages/AppearancePage.tsx`) for previewing client brand colors, light/dark modes, and exporting CSS variables via **Export CSS Tokens**.
+- **Day-0 Token Application:** Apply exported tokens in `src/index.css` using the `brand-bootstrap` skill so every page, chart, badge, and card inherits the brand automatically.
+
+---
+
+## 4. RTL/LTR & Semantic Tailwind v4 Tokens
 
 The dashboard supports both Arabic (`dir="rtl"`) and English (`dir="ltr"`):
 
+- **Global Radix `<DirectionProvider>`:** Wrap the app root in Radix UI's `<DirectionProvider dir={dir}>` synced with `i18next`'s active language so dropdowns, selects, dialogs, tabs, and tooltips mirror correctly.
 - **Logical CSS Properties Only:**
   - Use `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`.
   - **Never** use physical directional classes (`ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`, `text-left`, `text-right`).
-- **Semantic Theme Tokens Only (`src/index.css`):**
-  - Use `bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-primary-foreground`, `bg-destructive`, etc.
-  - **Never** hardcode hex colors (`#fff`, `#3b82f6`) or arbitrary RGB values in feature components.
+- **Inline `<span dir="ltr">` Rule:**
+  - Wrap phone numbers, emails, URLs, codes, SKUs, and numeric IDs in an **inline `<span dir="ltr">`** element (or pass `ltr` to `<DetailInfoTile>`).
+  - **Never** put `dir="ltr"` on block elements (`<p>`, `<dd>`, `<div>`, `<td>`) inside RTL pages — it breaks alignment and logical text flow.
+- **Strict Semantic-Only Color Palette (`src/index.css`):**
+  - Use only semantic tokens: `primary`, `brand-accent`, `accent`, `muted`, `card`, `border`, `background`, `foreground`, `success`, `warning`, `info`, and `destructive` (plus their `-foreground` pairs and subtle `/10` tints).
+  - **Never** hardcode hex colors (`#fff`, `#3b82f6`), arbitrary RGB values, or random rainbow Tailwind classes (`bg-purple-500`, `text-pink-600`, `bg-indigo-100`, etc.).
+- **Toast Conventions (Top-Start Shadcn Toast):**
+  - Always trigger feedback via `@/lib/toast` (`toast.create`, `toast.delete`, `toast.success`, `toast.error`, `toast.info`).
+  - Toasts render via Shadcn `<Toaster />` anchored at **top-start** so notifications follow the active reading direction in both AR and EN without covering table actions.
 - **i18n Completeness:**
   - Every UI label, table header, filter placeholder, button, badge, and validation/toast message must use `t(...)` from `useTranslation("[feature]")` (or `"common"`).
   - Add every key to **both** `src/messages/ar/[feature].json` and `src/messages/en/[feature].json`.

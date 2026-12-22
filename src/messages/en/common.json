@@ -3,7 +3,9 @@
     "title": "Dashboard"
   },
   "nav": {
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "appearance": "Appearance",
+    "profile": "Profile"
   },
   "sidebar": {
     "expand": "Expand sidebar",
@@ -12,7 +14,25 @@
   },
   "topbar": {
     "openMenu": "Open navigation menu",
+    "toggleTheme": "Toggle theme",
+    "profile": "Profile",
     "switchLanguage": "Switch language"
+  },
+  "commandPalette": {
+    "title": "Quick Navigation",
+    "trigger": "Quick jump...",
+    "description": "Jump to any permitted dashboard page",
+    "placeholder": "Search pages and modules...",
+    "empty": "No matching pages."
+  },
+  "alerts": {
+    "triggerLabel": "Notifications",
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "loadError": "Failed to load notifications.",
+    "retry": "Retry",
+    "empty": "No notifications yet.",
+    "unreadDot": "Unread"
   },
   "language": {
     "ar": "العربية",
@@ -37,7 +57,14 @@
     "actions": "Actions"
   },
   "filter": {
-    "all": "All"
+    "all": "All",
+    "datePresets": "Date presets",
+    "presets": {
+      "today": "Today",
+      "last7Days": "7d",
+      "last30Days": "30d",
+      "thisMonth": "This Month"
+    }
   },
   "search": {
     "placeholder": "Search...",
@@ -85,6 +112,24 @@
       "ordersChange": "+4.1% from last month",
       "activity": "Conversion Rate",
       "activityChange": "+0.4% from last month"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "description": "Jump directly to workspace branding and account configuration.",
+      "appearanceTitle": "Theme & Style Studio",
+      "appearanceDescription": "Customize colors, presets, density, and sidebar style.",
+      "profileTitle": "Account & Profile",
+      "profileDescription": "Update personal information, avatar, and password."
+    },
+    "starterGuide": {
+      "title": "Starter Guide",
+      "description": "Recommended steps when launching a new client dashboard.",
+      "items": {
+        "theme": "Pick a brand preset and sidebar style in Appearance.",
+        "loginBg": "Replace public/login-bg.svg with your own hero artwork.",
+        "env": "Set VITE_API_URL and optional VITE_WEBSITE_URL in .env.",
+        "modules": "Add domain modules under src/features/ and register routes."
+      }
     }
   }
 }
